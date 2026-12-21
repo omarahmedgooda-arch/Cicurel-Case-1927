@@ -146,7 +146,14 @@ http://localhost:8000/
 admin / cicurel1927
 ```
 
-## 🎓 Course
+## 👥 Team
+
+| الاسم | |
+|---|---|
+| **عمر أحمد** | Omar Ahmed |
+| **محمد تامر** | Mohamed Tamer |
+| **علي أحمد** | Ali Ahmed |
+| **أحمد علي** | Ahmed Ali |
 
 **CET214 — Web Programming** · Elsewedy University of Technology · Fall 2026 · Project 3 "Mystery Case Quiz"
 
