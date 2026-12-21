@@ -23,8 +23,13 @@
 
 ## 🎬 Trailer
 
-> 🎥 **الفيديو التشويقي هيتحط هنا قريب.**
-<!-- TRAILER: replace this comment with the video (drag the .mp4 into GitHub's README editor, or a YouTube thumbnail link) -->
+<div align="center">
+
+[![شاهد التريلر](docs/trailer/trailer-thumbnail.jpg)](docs/trailer/Cicurel-1927-Trailer.mp4)
+
+**▶ دوس على الصورة عشان تشوف التريلر (دقيقة ونص)**
+
+</div>
 
 ---
 

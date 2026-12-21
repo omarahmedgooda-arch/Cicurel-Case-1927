@@ -21,6 +21,8 @@ $sql = preg_replace('/^\s*(DROP DATABASE|CREATE DATABASE|USE)\b[^;]*;\s*$/mi', '
 $hash = password_hash($argv[1], PASSWORD_DEFAULT);
 // (a callback, because "$2y$10..." in a plain replacement string would be read as $2 / $10 back-references)
 $sql = preg_replace_callback("/\('admin', '\\$2y\\$[^']+'\)/", fn() => "('admin', '$hash')", $sql, 1, $count);
+// The seed comment names the old default password; it no longer applies here
+$sql = preg_replace('/^-- username: admin .*$/m', '-- username: admin   (password set by build_hosting_sql.php)', $sql);
 if ($count !== 1) {
     fwrite(STDERR, "Admin row not found in seed.sql\n");
     exit(1);
