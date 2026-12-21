@@ -27,7 +27,7 @@
 
 [![شاهد التريلر](docs/trailer/trailer-thumbnail.jpg)](docs/trailer/Cicurel-1927-Trailer.mp4)
 
-**▶ دوس على الصورة عشان تشوف التريلر (دقيقة ونص)**
+**▶ دوس على الصورة عشان تشوف التريلر (دقيقة و13 ثانية)**
 
 </div>
 
@@ -146,14 +146,7 @@ http://localhost:8000/
 admin / cicurel1927
 ```
 
-## 👥 Team
-
-| الاسم | |
-|---|---|
-| **عمر أحمد** | Omar Ahmed |
-| **محمد تامر** | Mohamed Tamer |
-| **علي أحمد** | Ali Ahmed |
-| **أحمد علي** | Ahmed Ali |
+## 🎓 Course
 
 **CET214 — Web Programming** · Elsewedy University of Technology · Fall 2026 · Project 3 "Mystery Case Quiz"
 
