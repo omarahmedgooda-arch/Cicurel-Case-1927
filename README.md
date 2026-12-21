@@ -15,6 +15,8 @@
 ![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)
 ![License](https://img.shields.io/badge/license-All_Rights_Reserved-red)
 
+### 🎮 [العب دلوقتي أونلاين: cicurel1927.gamer.gd](https://cicurel1927.gamer.gd)
+
 <img src="docs/screenshots/01-intro.jpg" alt="ليلة الجريمة: الانترو السينمائي" width="85%">
 
 </div>

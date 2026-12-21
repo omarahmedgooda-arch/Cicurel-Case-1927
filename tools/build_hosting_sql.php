@@ -17,6 +17,10 @@ $sql = file_get_contents(__DIR__ . '/../database/schema.sql') . "\n"
 // Drop the database-level lines; the hosting database is already selected
 $sql = preg_replace('/^\s*(DROP DATABASE|CREATE DATABASE|USE)\b[^;]*;\s*$/mi', '', $sql);
 
+// Hosting databases often default to latin1, which turns Arabic into "????":
+// give every table utf8mb4 explicitly
+$sql = str_replace(') ENGINE=InnoDB;', ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;', $sql);
+
 // New admin password hash instead of the public default one
 $hash = password_hash($argv[1], PASSWORD_DEFAULT);
 // (a callback, because "$2y$10..." in a plain replacement string would be read as $2 / $10 back-references)
