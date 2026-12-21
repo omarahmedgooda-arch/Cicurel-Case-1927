@@ -8,7 +8,7 @@ export const PEOPLE = {
     detective:  { name: 'كمال الأنصاري أفندي' },
     kaissi:     { name: 'محمود فهمي القيسي باشا' },
     sergeant:   { name: 'الشاويش حسنين' },
-    caller:     { name: 'المعاون - على التليفون' },
+    caller:     { name: 'الشاويش حسنين - على التليفون' },
     elvire:     { name: 'إلفير هانم شيكوريل' },
     moramarco:  { name: 'إدواردو موراماركو - الشوفير' },
     doorman:    { name: 'عم البواب' },

@@ -5,7 +5,7 @@
     "narrator": "ar-eg-podcaster-3",
     "detective": "ar-eg-storyteller-8",
     "kaissi": "ar-eg-advisor-7",
-    "caller": "ar-eg-podcaster-5",
+    "caller": "ar-eg-assistant-5",
     "elvire": "ar-eg-advisor-11",
     "doorman": "ar-eg-assistant-3",
     "jacoel": "ar-eg-storyteller-3",
@@ -13,9 +13,9 @@
     "moramarco": "it-it-storyteller-3",
     "whisper": "it-it-training-8",
     "bishara": "ar-eg-tutor-12",
-    "officer": "ar-eg-assistant-1",
-    "record": "ar-eg-storyteller-1",
-    "sergeant": "ar-eg-storyteller-1"
+    "officer": "ar-eg-csagent-2",
+    "record": "ar-eg-assistant-5",
+    "sergeant": "ar-eg-assistant-5"
   },
   "lines": [
     {
@@ -39,7 +39,7 @@
     {
       "id": "intro_04",
       "who": "caller",
-      "style": "out of breath and worried, on an old telephone, fast",
+      "style": "deep low male voice, serious and urgent but controlled, normal pace",
       "text": "كمال أفندي! الخواجة شيكوريل اتقتل في فيلته... والقيسي باشا مستنيك هناك حالًا!"
     },
     {
@@ -93,7 +93,7 @@
     {
       "id": "sergeant_01",
       "who": "sergeant",
-      "style": "serious, low voice in a police station, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "أهلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوه، وكل واحد هيقول روايته... ولو كدب، ابعته الحجز بالدليل."
     },
     {
@@ -135,31 +135,31 @@
     {
       "id": "sergeant_02",
       "who": "sergeant",
-      "style": "quiet aside to a colleague, serious, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "ده موراماركو، الشوفير الجديد بتاع الخواجة. أوضته في جنب الفيلا، ليها باب لوحدها من الجنينة."
     },
     {
       "id": "sergeant_03",
       "who": "sergeant",
-      "style": "quiet aside to a colleague, serious, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "ده خريستو، الشوفير القديم. الخواجة رفده من كام شهر، وبقى شوفير عند الكونتيسة."
     },
     {
       "id": "sergeant_04",
       "who": "sergeant",
-      "style": "quiet aside to a colleague, a little doubtful at the end, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "ده يوسف بشارة، تاجر دهب وقريب موراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟"
     },
     {
       "id": "sergeant_05",
       "who": "sergeant",
-      "style": "quiet aside to a colleague, serious, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "وده داريو جاكويل. لسه جايبينه حالًا، بعد ما موراماركو قال اسمه."
     },
     {
       "id": "sergeant_06",
       "who": "sergeant",
-      "style": "pleased at first, then very serious, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "برافو يا كمال أفندي. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟"
     },
     {
@@ -207,43 +207,43 @@
     {
       "id": "officer_01",
       "who": "officer",
-      "style": "police constable, respectful, standing guard, normal pace",
+      "style": "deep male voice, young Egyptian police soldier, respectful, normal pace",
       "text": "محدش لمس حاجة في الأوضة يا أفندي. كله زي ما لقيناه."
     },
     {
       "id": "record_moramarco",
       "who": "record",
-      "style": "police constable reading the official record aloud, firm, normal pace",
+      "style": "deep low male voice, police sergeant reading the official record aloud, firm, normal pace",
       "text": "موراماركو للحجز: قال إنه كان نايم، والكشاف والقناع كانوا تحت سريره."
     },
     {
       "id": "record_christo",
       "who": "record",
-      "style": "police constable reading the official record aloud, firm, normal pace",
+      "style": "deep low male voice, police sergeant reading the official record aloud, firm, normal pace",
       "text": "خريستو للحجز: قال إنه ماقربش من الجيزة، والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا."
     },
     {
       "id": "record_jacoel",
       "who": "record",
-      "style": "police constable reading the official record aloud, firm, normal pace",
+      "style": "deep low male voice, police sergeant reading the official record aloud, firm, normal pace",
       "text": "جاكويل للحجز: قال إنه مايعرفهمش، وموراماركو اعترف إنه كان معاهم."
     },
     {
       "id": "record_bishara",
       "who": "record",
-      "style": "police constable, neutral, letting a man go, normal pace",
+      "style": "deep low male voice, police sergeant reading the official record aloud, firm, normal pace",
       "text": "بشارة روّح: كلامه صادق، ومفيش أي دليل إنه كان في الفيلا الليلة دي."
     },
     {
       "id": "sergeant_wrong_clue",
       "who": "sergeant",
-      "style": "impatient, short correction, normal pace",
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
       "text": "الدليل ده مالوش علاقة بكلامه يا أفندي."
     },
     {
       "id": "sergeant_wrong_belief",
       "who": "sergeant",
-      "style": "sharp, annoyed, normal pace",
+      "style": "deep low male voice, calm but firm correction, normal pace",
       "text": "لأ يا أفندي، ده بيكدب! بص في الأدلة اللي معاك."
     },
     {

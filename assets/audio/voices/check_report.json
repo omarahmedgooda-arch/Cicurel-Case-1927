@@ -28,10 +28,10 @@
   "model": "gemini-3.8-flash-tts"
  },
  "intro_04": {
-  "transcript": "كمال أفندي! الخواجة شيكوريل اتقتل في فيلته.. والقيسي باشا مستنيك هناك حالًا!",
+  "transcript": "كمال أفندي! الخواجة شيكوريل اتقتل في فيلته... والقيسي باشا مستنيك هناك حالًا!",
   "words_match": true,
   "egyptian_dialect": 9,
-  "natural": 8,
+  "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
@@ -200,15 +200,15 @@
   "model": "gemini-3.8-flash-tts"
  },
  "record_moramarco": {
-  "transcript": "موراماركو للحجز: قال إنه كان نايم؛ والكشاف والقناع كانوا تحت سريره.",
+  "transcript": "موراماركو للحجز: قال إنه كان نايم، والكشاف والقناع كانوا تحت سريره.",
   "words_match": true,
-  "egyptian_dialect": 9,
+  "egyptian_dialect": 8,
   "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
  "record_christo": {
-  "transcript": "خريستو للحجز: قال إنه ماقربش من الجيزة؛ والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا.",
+  "transcript": "خريستو للحجز: قال إنه ماقربش من الجيزة، والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا.",
   "words_match": true,
   "egyptian_dialect": 10,
   "natural": 9,
@@ -227,7 +227,7 @@
   "transcript": "بشارة روّح: كلامه صادق، ومفيش أي دليل إنه كان في الفيلا الليلة دي.",
   "words_match": true,
   "egyptian_dialect": 9,
-  "natural": 8,
+  "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
@@ -268,17 +268,17 @@
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_01": {
-  "transcript": "أهَلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوَّهَّ، وكل واحد هيقول روايته... ولو كذِبَّ، ابعته الحڬز بالدليل.",
+  "transcript": "أهلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوه، وكل واحد هيقول روايته، ولو كدب، ابعته الحجز بالدليل.",
   "words_match": true,
-  "egyptian_dialect": 9,
-  "natural": 9,
+  "egyptian_dialect": 10,
+  "natural": 10,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_02": {
   "transcript": "ده موراماركو، الشوفير الجديد بتاع الخواجة. أوضته في جنب الفيلا، ليها باب لوحدها من الجنينة.",
   "words_match": true,
-  "egyptian_dialect": 10,
+  "egyptian_dialect": 9,
   "natural": 10,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
@@ -286,8 +286,8 @@
  "sergeant_03": {
   "transcript": "ده خريستو، الشوفير القديم. الخواجة رفده من كام شهر، وبقى شوفير عند الكونتيسة.",
   "words_match": true,
-  "egyptian_dialect": 9,
-  "natural": 9,
+  "egyptian_dialect": 10,
+  "natural": 10,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
@@ -295,14 +295,14 @@
   "transcript": "ده يوسف بشارة، تاجر دهب وقريب موراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟",
   "words_match": true,
   "egyptian_dialect": 9,
-  "natural": 8,
+  "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_05": {
-  "transcript": "وده داريو جاكويل. لسه جايبينه حالًا، بعد ما موراماركو قال اسمه.",
+  "transcript": "وده داريو جاكويل. لسّة جايبينه حالًآ، بعد ما موراماركو قال اسمه.",
   "words_match": true,
-  "egyptian_dialect": 10,
+  "egyptian_dialect": 9,
   "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
@@ -311,20 +311,20 @@
   "transcript": "برافو يا كمال أفندي. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟",
   "words_match": true,
   "egyptian_dialect": 10,
-  "natural": 9,
+  "natural": 10,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_wrong_clue": {
-  "transcript": "الدليل ده ملوش علاقة بكلامه يا أفندي",
+  "transcript": "الدليل ده مالوش علاقة بكلامه يا أفندي",
   "words_match": true,
-  "egyptian_dialect": 9,
-  "natural": 8,
+  "egyptian_dialect": 10,
+  "natural": 10,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_wrong_belief": {
-  "transcript": "لأ يا أفندي، ده بيكدب! بص في الأدلة اللي معاك.",
+  "transcript": "لا يا أفندي، ده بيكدب! بص في الأدلة اللي معاك.",
   "words_match": true,
   "egyptian_dialect": 10,
   "natural": 10,
