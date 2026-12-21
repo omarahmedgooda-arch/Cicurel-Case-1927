@@ -1,0 +1,661 @@
+/*
+  style.css - our own look for the game (1927 case files, stamps, notebook).
+  Not inside any @layer, so it wins over Bootstrap and Tailwind when they disagree.
+  Colours are kept in variables so the whole palette changes from one place.
+*/
+
+:root {
+    --paper: #efe3c8;
+    --paper-dark: #d9c7a0;
+    --ink: #2b2118;
+    --sepia: #6b4f32;
+    --blood: #7a1c1c;
+    --brass: #b08d57;
+    --night: #14100c;
+
+    --font-body: "Amiri", "Times New Roman", serif;
+    --font-title: "Aref Ruqaa", "Amiri", serif;
+
+    /* Bootstrap reads these variables, so its components match our palette */
+    --bs-body-font-family: var(--font-body);
+    --bs-body-color: var(--ink);
+    --bs-dark-rgb: 43, 33, 24;
+}
+
+/* ---------- page ---------- */
+.game-body {
+    font-family: var(--font-body);
+    font-size: 1.15rem;              /* Arabic naskh reads better a bit larger */
+    color: var(--paper);
+    min-height: 100vh;
+    /* dark room with a lamp in the middle (vignette) */
+    background:
+        radial-gradient(ellipse at center, rgba(176, 141, 87, 0.18) 0%, transparent 60%),
+        var(--night);
+}
+
+.title-ruqaa {
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ---------- case folder (start + end screens) ---------- */
+.case-folder,
+.case-card {
+    position: relative;
+    color: var(--ink);
+    /* old paper: a soft gradient + faint lines, no image needed */
+    background:
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(107, 79, 50, 0.08) 31px 32px),
+        linear-gradient(135deg, var(--paper) 0%, var(--paper-dark) 100%);
+    border: 1px solid var(--sepia);
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 60px rgba(107, 79, 50, 0.25);
+}
+
+.folder-tab {
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    background: var(--brass);
+    color: var(--ink);
+    border-radius: 6px 6px 0 0;
+}
+
+/* ---------- rubber stamps ---------- */
+.stamp {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    margin: 0;
+    padding: 0.1rem 0.8rem;
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    color: var(--blood);
+    border: 3px double var(--blood);
+    border-radius: 6px;
+    opacity: 0.8;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.stamp-closed {
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    animation: stamp-in 0.5s ease-out both;
+}
+
+@keyframes stamp-in {
+    from { transform: rotate(-12deg) scale(3); opacity: 0; }
+    to   { transform: rotate(-12deg) scale(1); opacity: 0.85; }
+}
+
+/* ---------- HUD (top bar) ---------- */
+.notebook {
+    color: var(--ink);
+    background:
+        linear-gradient(-90deg, transparent 2.2rem, rgba(122, 28, 28, 0.35) 2.2rem 2.3rem, transparent 2.3rem),
+        repeating-linear-gradient(0deg, transparent 0 1.9rem, rgba(43, 33, 24, 0.15) 1.9rem 2rem),
+        var(--paper);
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.clue-list {
+    padding-inline-start: 1.5rem;
+    line-height: 2rem;
+}
+
+.clue-list li {
+    animation: write-in 0.6s ease-out;
+}
+
+.clue-list li.clue-empty {
+    animation: none;
+    list-style: none;
+    color: var(--sepia);
+}
+
+@keyframes write-in {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- answer buttons ---------- */
+.case-card .btn-outline-dark {
+    text-align: start;
+    font-size: 1.1rem;
+}
+
+/* ---------- contradictions ---------- */
+.contradiction {
+    padding: 0.8rem 1rem;
+    border-inline-start: 4px solid var(--blood);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- end screen ---------- */
+.result-grid dt { color: var(--sepia); }
+.result-grid dd { margin: 0; font-size: 1.3rem; }
+
+.leaderboard {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ink);
+}
+
+/* ---------- accessibility ---------- */
+:focus-visible {
+    outline: 3px solid var(--brass);
+    outline-offset: 2px;
+}
+
+/* people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- small phones ---------- */
+@media (max-width: 575.98px) {
+    .game-body { font-size: 1.05rem; }
+    .stamp { font-size: 1.2rem; top: 0.8rem; left: 0.8rem; }
+}
+
+/* ---------- story moments (cliffhangers) ---------- */
+.story-card {
+    color: var(--paper);
+    background: radial-gradient(circle at 50% 30%, #3a2a1a, var(--night));
+    border: 1px solid var(--blood);
+}
+
+.story-text {
+    white-space: pre-line;   /* keeps the line breaks written in story.js */
+    font-size: 1.3rem;
+    line-height: 2;
+}
+
+/* ---------- "how to play" window: steps + old words ---------- */
+.guide-steps li { margin-bottom: 0.6rem; line-height: 1.9; }
+
+/* the old words: word on the right, meaning next to it (one column on phones) */
+.glossary {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0;
+}
+.glossary dt { color: var(--blood); }
+.glossary dd { margin: 0; }
+@media (max-width: 575.98px) {
+    .glossary { grid-template-columns: 1fr; }
+    .glossary dd { margin-bottom: 0.4rem; }
+}
+
+/* ---------- end screen: final scene ---------- */
+
+.fiction-label {
+    font-size: 0.95rem;
+    color: var(--sepia);
+    font-style: italic;
+}
+
+.stamp-not-yet {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0 0.6rem;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--blood);
+    border: 3px solid var(--blood);
+    transform: rotate(-6deg);
+}
+
+.to-be-continued {
+    margin-top: 1rem;
+    font-size: 2rem;
+    text-align: center;
+    color: var(--blood);
+    animation: fade-in 3s ease-in both;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.timeline {
+    border-inline-start: 3px solid var(--brass);
+    padding-inline-start: 1.5rem;
+    line-height: 2.2;
+}
+
+.sources a { color: var(--blood); }
+.sources { line-height: 2; }
+
+/* =================================================================
+   THE 3D GAME SCREEN
+   The canvas fills the screen; everything else floats on top of it.
+   ================================================================= */
+.world {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #05070d;
+    touch-action: none;              /* phone: our joystick handles touches, not page scrolling */
+    user-select: none;
+}
+
+.world canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* old film look: dark corners + a little grain */
+.world::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ---------- HUD (top bar) ---------- */
+.hud {
+    position: absolute;
+    z-index: 10;
+    inset: 0 0 auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    padding: 0.5rem 0.9rem;
+    color: var(--paper);
+    background: linear-gradient(rgba(10, 8, 6, 0.85), rgba(10, 8, 6, 0));
+    pointer-events: none;            /* the 3D view still gets clicks... */
+}
+
+.hud button { pointer-events: auto; }   /* ...except on our buttons */
+
+.hud-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    flex-wrap: wrap;
+}
+
+.hud-title { font-size: 1.5rem; color: var(--brass); }
+.hud-area  { font-size: 1rem; color: var(--paper-dark); }
+
+.hud-timer, .hud-score {
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    color: var(--brass);
+}
+
+/* last minute: the timer turns red and pulses */
+#timer.danger {
+    color: #e05050;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.4; }
+}
+
+.hud-progress { width: 9rem; font-size: 0.85rem; }
+.hud-progress .progress { background: #3a2e22; }
+.hud-progress .progress-bar { background: var(--brass); transition: width 0.6s ease; }
+
+/* "what to do now": always visible so the player is never lost */
+.hud-objective {
+    font-size: 1rem;
+    padding: 0.15rem 0.6rem;
+    color: #fff3d6;
+    background: rgba(122, 28, 28, 0.55);
+    border-inline-start: 3px solid var(--brass);
+}
+
+.hud-buttons {
+    display: flex;
+    gap: 0.35rem;
+    margin-inline-start: auto;
+}
+
+.hud-buttons kbd { font-size: 0.7rem; padding: 0 0.25rem; }
+
+/* ---------- aim + "press E" ---------- */
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255, 243, 214, 0.8);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+}
+
+.prompt {
+    position: absolute;
+    top: calc(50% + 1.6rem);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0.2rem 0.8rem;
+    white-space: nowrap;
+    color: #fff3d6;
+    background: rgba(10, 8, 6, 0.7);
+    border: 1px solid var(--brass);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* the detective's one-line observation */
+.toast-line {
+    position: absolute;
+    z-index: 12;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 40rem);
+    margin: 0;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #fff3d6;
+    background: rgba(10, 8, 6, 0.8);
+    border-inline-start: 4px solid var(--brass);
+    animation: fade-in 0.3s ease-out;
+    pointer-events: none;
+}
+
+.click-to-play {
+    position: absolute;
+    z-index: 11;
+    bottom: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.5rem 1.2rem;
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--brass);
+    border-radius: 4px;
+    animation: pulse 2s infinite;
+}
+
+.loading {
+    position: absolute;
+    z-index: 30;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: 2rem;
+    color: var(--brass);
+    background: #05070d;
+}
+
+/* black fade when the car drives from the villa to the police station */
+.fade-black {
+    position: absolute;
+    z-index: 25;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+
+.fade-black.show { opacity: 1; pointer-events: auto; }
+
+/* ---------- phone controls ---------- */
+.stick, .act-button { display: none; }
+
+@media (pointer: coarse) {
+    .crosshair { display: none; }
+    .stick {
+        display: block;
+        position: absolute;
+        z-index: 11;
+        left: 1.2rem;
+        bottom: 1.2rem;
+        width: 7.5rem;
+        height: 7.5rem;
+        border-radius: 50%;
+        background: rgba(255, 243, 214, 0.08);
+        border: 2px solid rgba(176, 141, 87, 0.5);
+        pointer-events: none;            /* touches are read on the canvas by player.js */
+    }
+    .stick-knob {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 3rem;
+        height: 3rem;
+        margin: -1.5rem 0 0 -1.5rem;
+        border-radius: 50%;
+        background: rgba(176, 141, 87, 0.6);
+    }
+    .act-button {
+        display: block;
+        position: absolute;
+        z-index: 11;
+        right: 1.5rem;
+        bottom: 2rem;
+        width: 4.5rem;
+        height: 4.5rem;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--paper);
+        border: 3px solid var(--brass);
+        border-radius: 50%;
+    }
+    .act-button.d-none { display: none; }
+    .hud-buttons kbd, .dialogue-next kbd, .controls-help li:not(:last-child) kbd { display: none; }
+}
+
+/* ---------- face-to-face talk + lip-sync ---------- */
+.dialogue {
+    --open: 0;                       /* 0..1, set by dialogue.js from the voice loudness */
+    position: absolute;
+    z-index: 20;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    max-width: 58rem;
+    margin-inline: auto;
+    padding: 1rem;
+    color: var(--paper);
+    background: linear-gradient(rgba(10, 8, 6, 0), rgba(10, 8, 6, 0.92) 30%);
+    animation: fade-in 0.25s ease-out;
+    cursor: pointer;
+}
+
+/* three small bars that move with the voice (--open = loudness 0..1, set by dialogue.js) */
+.dialogue-wave {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 1.1rem;
+    margin-inline-start: 0.5rem;
+    vertical-align: middle;
+}
+
+.dialogue-wave i {
+    width: 4px;
+    height: calc(15% + var(--open) * 85%);
+    background: var(--brass);
+    border-radius: 2px;
+}
+
+.dialogue-wave i:nth-child(2) { height: calc(15% + var(--open) * 60%); }
+.dialogue-wave i:nth-child(3) { height: calc(15% + var(--open) * 100%); }
+
+.dialogue-body { flex: 1; min-width: 0; padding-bottom: 0.4rem; }
+.dialogue-name { font-size: 1.4rem; color: var(--brass); }
+.dialogue-text { font-size: 1.3rem; line-height: 1.7; min-height: 2.2em; }
+.dialogue.is-detective .dialogue-name { color: #d9c7a0; }
+.dialogue.is-detective .dialogue-text { font-style: italic; }
+
+.dialogue-choices {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+}
+
+.dialogue-choice {
+    text-align: start;
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--paper);
+    background: rgba(43, 33, 24, 0.85);
+    border: 1px solid var(--brass);
+}
+
+.dialogue-choice:hover, .dialogue-choice:focus-visible {
+    color: var(--ink);
+    background: var(--paper);
+}
+
+/* interrogation room: the two big moves + the clue cards in two columns */
+.dialogue-choices.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dialogue-choice.choice-object { background: rgba(122, 22, 22, 0.9); border-color: #e0a0a0; font-weight: 700; }
+.dialogue-choice.choice-believe { background: rgba(30, 70, 40, 0.9); border-color: #a8d8b0; font-weight: 700; }
+.dialogue-choice.choice-back { opacity: 0.75; }
+.dialogue-choice.choice-object:hover, .dialogue-choice.choice-object:focus-visible,
+.dialogue-choice.choice-believe:hover, .dialogue-choice.choice-believe:focus-visible {
+    color: var(--paper);
+    filter: brightness(1.25);
+    outline: 2px solid var(--paper);
+}
+@media (pointer: coarse) {
+    .dialogue-choice { min-height: 48px; }   /* big enough for a finger */
+}
+/* phone held sideways: little height, so the clue cards go in 3 columns */
+@media (max-height: 450px) and (min-width: 700px) {
+    .dialogue-choices.is-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.dialogue-next {
+    margin: 0.3rem 0 0;
+    text-align: end;
+    font-size: 0.95rem;
+    color: var(--brass);
+    animation: pulse 1.6s infinite;
+}
+
+@media (max-width: 575.98px) {
+    .dialogue { gap: 0.6rem; padding: 0.6rem; }
+    .dialogue-text { font-size: 1.1rem; }
+    .hud-title, .hud-progress { display: none; }
+    .hud-objective { font-size: 0.9rem; }
+}
+
+/* ---------- the opening film ---------- */
+/* while the film plays, the game controls are hidden: it is a film, not the game yet */
+body:has(#cine:not(.d-none)) :is(.hud, .stick, .act-button) { visibility: hidden; }
+
+.cine {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cine .cine-skip { pointer-events: auto; }
+
+/* letterbox bars = "this is a film" */
+.cine::before, .cine::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 11vh;
+    background: #000;
+    z-index: 2;
+}
+
+.cine::before { top: 0; }
+.cine::after { bottom: 0; }
+
+.cine-black {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.cine-black.show { opacity: 1; }
+
+.cine-title {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--brass);
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.cine-title.show { opacity: 1; }
+
+.cine-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: calc(11vh + 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 46rem);
+    text-align: center;
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+    line-height: 1.7;
+    color: #fff3d6;
+    text-shadow: 0 2px 6px #000;
+}
+
+.cine-name { font-size: 1rem; color: var(--brass); }
+
+.cine-skip {
+    position: absolute;
+    z-index: 4;
+    top: calc(11vh + 0.8rem);
+    left: 1rem;
+}
+
+/* ---------- start screen: controls ---------- */
+.controls-help {
+    list-style: none;
+    padding: 0.8rem 1rem;
+    line-height: 2;
+    background: rgba(107, 79, 50, 0.12);
+    border-inline-start: 3px solid var(--brass);
+}
+
+.controls-help kbd {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialogue, .toast-line { animation: none; }
+}

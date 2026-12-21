@@ -1,0 +1,334 @@
+{
+ "kaissi_01": {
+  "problems": "check failed: HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "intro_01": {
+  "transcript": "سولومون شيكوريل... صاحب أكبر محلات في مصر. راجل غني، وكل الناس عارفاه.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "intro_02": {
+  "transcript": "كان مستني خزنة جديدة توصل فيلته في الجيزة الصبح... بس في ناس ماكانتش ناوية تستنى الصبح.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "intro_03": {
+  "transcript": "Quick, the drawer!",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "intro_04": {
+  "transcript": "كمال أفندي! الخواجة شيكوريل اتقتل في فيلته.. والقيسي باشا مستنيك هناك حالًا!",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 8,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "kaissi_02": {
+  "transcript": "قدامك لحد المغرب لو ما لقيناش حاجة، الحكمدار هيقفل الملف ويقول حرامية وهربوا.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "moramarco_01": {
+  "transcript": "أنا نام طول الليل، فيرو! والله ما شفت حاجة يا باشا.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 8,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "moramarco_02": {
+  "transcript": "أنا دخلت... بس أنا ما طعنتش! مش أنا!",
+  "words_match": true,
+  "egyptian_dialect": 7,
+  "natural": 8,
+  "problems": "The speaker's delivery conveys panic and desperation fitting the scene, though the accent has a noticeable foreign lilt typical of a non-native Arabic speaker trying to express distress.",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "doorman_01": {
+  "transcript": "أوتومبيل الكونتيسة الكبير كان واقف على الناصية يا بيهٍ، بعد نص الليل.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "bishara_01": {
+  "transcript": "أنا تاجر ذهب يا بيه. اشتريت منهم حاجات قديمة من شهور؛ بس ليلة الحادثة ماكنتش معاهم.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "bishara_02": {
+  "transcript": "متشكر يا بيه... ربنا يظهر الحق.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "jacoel_02": {
+  "transcript": "أنا ابن تاجر محترم يا بيه. ماعرفش الطليان دول، ولا عمري شفتهم.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "elvire_02": {
+  "transcript": "حطوا على وشي منديل فيه بنج يا مسيو. قبل ما أغيب، سمعتهم بيتكلموا إنجليزي مكسّر... وطلياني.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "final_02": {
+  "transcript": "الأربعة قالوا أنا ما طعنتش، ولو اللي طعن لسه عايش؟",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "kaissi_10": {
+  "transcript": "محدش كسر باب ولا شباك، يعني حد من جوه ساعدهم. قبضنا على تلاتة وخدناهم القسم. لِم الأدلة الأول، عشان تعرف مين فيهم بيكدب.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "christo_04": {
+  "transcript": "من ساعة ما الخواجة رفدني ماروحتش الجيزة. اسأل أي حد.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "christo_05": {
+  "transcript": "العربية كانت هناك؟ ماشي. بس أنا مش هتكلم تاني.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 8,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "jacoel_03": {
+  "transcript": "مورا ماركو كداب!\nطيب... كنت معاهم.\nبس السكينة ماكانتش في إيدي.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_knot": {
+  "transcript": "دي مش عقدة حرامي... دي عقدة واحد بيحزم بضاعة كل يوم.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_bottle": {
+  "transcript": "زجاجة بنج فاضية... اللي جه هنا كان ناوي ينيّم الأول.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_drawer": {
+  "transcript": "عشرين درج... ومحدش لمس غير درج المجوهرات.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_torch": {
+  "transcript": "كشاف تحت سرير الشوفير... واللي نايم مبيحتاجش كشاف.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_tracks": {
+  "transcript": "آثار عجل عربية كبيرة على التراب. مش حنطور.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_window": {
+  "transcript": "الشباك مقفول من جوه. يعني محدش كسر حاجة عشان يدخل.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_invoice": {
+  "problems": "check failed: Invalid \\uXXXX escape: line 1 column 347 (char 346)",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "officer_01": {
+  "transcript": "محدش لمس حاجة في الأوضة يا أفندي كله زي ما لقيناه",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "record_moramarco": {
+  "transcript": "موراماركو للحجز: قال إنه كان نايم؛ والكشاف والقناع كانوا تحت سريره.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "record_christo": {
+  "transcript": "خريستو للحجز: قال إنه ماقربش من الجيزة؛ والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "record_jacoel": {
+  "transcript": "جاكويل للحجز: قال إنه مايعرفهمش، وموراماركو اعترف إنه كان معاهم.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "record_bishara": {
+  "transcript": "بشارة روّح: كلامه صادق، ومفيش أي دليل إنه كان في الفيلا الليلة دي.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 8,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "kaissi_11": {
+  "transcript": "المغرب أدّن، والحكمدار عايز اسم دلوقتي: مين اللي مسك السكينة؟",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "accuse_jacoel": {
+  "transcript": "إنت اتهمت جاكويل، والمحكمة المصرية حكمت عليه بالإعدام.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "accuse_moramarco": {
+  "problems": "check failed: Invalid \\uXXXX escape: line 1 column 18 (char 17)",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "accuse_christo": {
+  "transcript": "إنت اتهمت خريستو. بس هو يوناني، فاتحاكم في محكمة يونانية في إسكندرية.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "accuse_dagaro": {
+  "transcript": "إنت اتهمت داجارو. بس هو إيطالي، فاتحاكم في إيطاليا، ودوره في الملف صغير.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_01": {
+  "transcript": "أهَلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوَّهَّ، وكل واحد هيقول روايته... ولو كذِبَّ، ابعته الحڬز بالدليل.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_02": {
+  "transcript": "ده موراماركو، الشوفير الجديد بتاع الخواجة. أوضته في جنب الفيلا، ليها باب لوحدها من الجنينة.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_03": {
+  "transcript": "ده خريستو، الشوفير القديم. الخواجة رفده من كام شهر، وبقى شوفير عند الكونتيسة.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_04": {
+  "transcript": "ده يوسف بشارة، تاجر دهب وقريب موراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 8,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_05": {
+  "transcript": "وده داريو جاكويل. لسه جايبينه حالًا، بعد ما موراماركو قال اسمه.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_06": {
+  "transcript": "برافو يا كمال أفندي. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_wrong_clue": {
+  "transcript": "الدليل ده ملوش علاقة بكلامه يا أفندي",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 8,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "sergeant_wrong_belief": {
+  "transcript": "لأ يا أفندي، ده بيكدب! بص في الأدلة اللي معاك.",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ }
+}

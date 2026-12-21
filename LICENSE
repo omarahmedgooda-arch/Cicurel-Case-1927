@@ -1,0 +1,21 @@
+Copyright (c) 2026 Omar Ahmed, Mohamed Tamer, Ali Ahmed, Ahmed Ali.
+All rights reserved.
+
+This repository and everything in it (source code, story, dialogue, voice
+recordings, 3D scenes, images and documentation) are the exclusive property
+of the authors listed above.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+sublicense, sell, host, or use any part of this work, in whole or in part,
+for any purpose, without prior written permission from the authors.
+
+Viewing this repository on GitHub does not grant any license. GitHub's Terms
+of Service allow viewing and forking on GitHub only; they do not allow use of
+the code anywhere else.
+
+Third-party components included in this repository (Bootstrap, Three.js,
+Tailwind CSS, the Amiri and Aref Ruqaa fonts, and the 3D models listed in
+README.md) remain under their own licenses, which are not changed by this
+notice.
+
+THIS WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

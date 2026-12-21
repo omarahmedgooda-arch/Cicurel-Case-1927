@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  index.html - the game page.
+  3 screens (start, game, end); js/main.js shows one at a time with the "d-none" class.
+  The game screen is a full-screen 3D world (js/game/*) with a HUD on top.
+  Clues and interrogation questions are NOT written here: JavaScript loads them from MySQL
+  (api/get_case.php) and shows them inside the game.
+-->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="لعبة تحقيق تعليمية مستوحاة من قضية مقتل سولومون شيكوريل في الجيزة سنة 1927">
+    <title>قضية شيكوريل 1927 | لعبة تحقيق</title>
+
+    <!-- Order matters:
+         1) layers.css  -> loads Bootstrap (RTL) inside a low-priority CSS layer
+         2) tailwind.css -> Tailwind utilities with the "tw:" prefix, so they never clash with Bootstrap names
+         3) style.css   -> our own styles (case-file paper, stamps, map) win over both -->
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <link rel="stylesheet" href="css/layers.css">
+    <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="game-body">
+
+<a class="visually-hidden-focusable tw:absolute tw:top-2 tw:right-2 tw:z-50 tw:bg-paper tw:p-2" href="#main">تخطَّ إلى اللعبة</a>
+
+<main id="main">
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 1: START                                        -->
+    <!-- ===================================================== -->
+    <section id="screen-start" class="screen start-screen tw:min-h-screen tw:flex tw:items-center tw:justify-center tw:p-4" aria-labelledby="start-title">
+        <div class="case-folder tw:w-full tw:max-w-xl tw:p-6 tw:md:p-10 tw:text-center">
+            <p class="folder-tab">ملف رقم ١٩٢٧/٣</p>
+            <p class="stamp stamp-secret" aria-hidden="true">سرّي</p>
+            <h1 id="start-title" class="title-ruqaa tw:text-5xl tw:md:text-6xl tw:mb-2">قضية شيكوريل</h1>
+            <p class="tw:text-lg tw:text-sepia tw:mb-6">الجيزة - ٤ مارس ١٩٢٧</p>
+            <p class="tw:mb-6 tw:leading-loose">
+                إنت <strong>كمال الأنصاري أفندي</strong>، محقق شاب بيساعد القيسي باشا.
+                قدامك لحد <strong>المغرب</strong> تكشف مين قتل أغنى تاجر في مصر:
+                لِم الأدلة من الفيلا، وبعدين واجه المتهمين في القسم واكشف مين بيكدب.
+            </p>
+            <ul class="controls-help tw:text-start tw:mb-6">
+                <li><kbd>W A S D</kbd> امشي &nbsp;·&nbsp; <kbd>الماوس</kbd> بص حواليك &nbsp;·&nbsp; <kbd>Shift</kbd> اجري</li>
+                <li><kbd>E</kbd> اتكلم / افحص &nbsp;·&nbsp; <kbd>N</kbd> النوتة &nbsp;·&nbsp; <kbd>F</kbd> الكشاف</li>
+                <li class="tw:text-sepia">على الموبايل: صباعك الشمال يمشّي، واليمين يبص، وزرار E يفحص.</li>
+            </ul>
+            <button id="start-button" type="button" class="btn btn-dark btn-lg w-100">افتح الملف</button>
+            <p id="start-error" class="text-danger tw:mt-3 d-none" role="alert"></p>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 2: THE GAME (3D world + HUD)                    -->
+    <!-- ===================================================== -->
+    <section id="screen-game" class="screen d-none" aria-labelledby="game-title">
+        <div id="world" class="world">
+            <!-- the 3D canvas is added here by js/game/engine.js -->
+
+            <header class="hud">
+                <div class="hud-row">
+                    <h2 id="game-title" class="title-ruqaa hud-title tw:m-0">قضية شيكوريل</h2>
+                    <p id="area-name" class="hud-area tw:m-0"></p>
+                    <span class="hud-timer" title="الوقت لحد المغرب">⏱ <span id="timer">15:00</span></span>
+                    <span class="hud-score">★ <span id="score">0</span></span>
+                </div>
+                <div class="hud-row">
+                    <div class="hud-progress">
+                        <div class="tw:flex tw:justify-between tw:text-xs"><span>الأدلة</span><span id="clues-count">0 من 7</span></div>
+                        <div class="progress" role="progressbar" aria-label="الأدلة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height: 6px">
+                            <div id="clues-bar" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p class="hud-objective tw:m-0">📌 <span id="objective">اسمع القيسي باشا</span></p>
+                </div>
+                <div class="hud-buttons">
+                    <button id="guide-button" class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#guide-modal" aria-label="إزاي ألعب؟">❓</button>
+                    <button id="notebook-button" class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#notebook-modal">📓 النوتة <kbd>N</kbd></button>
+                    <button id="torch-button" class="btn btn-sm btn-outline-light" type="button" aria-pressed="true">🔦 <kbd>F</kbd></button>
+                    <button id="mute-button" class="btn btn-sm btn-outline-light" type="button" aria-pressed="false" aria-label="اكتم الصوت">🔊</button>
+                    <button id="accuse-button" class="btn btn-sm btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#accuse-modal" disabled>⚖️ الاتهام</button>
+                </div>
+            </header>
+
+            <div class="crosshair" aria-hidden="true"></div>
+            <p id="prompt" class="prompt d-none" aria-live="polite"></p>
+            <p id="toast" class="toast-line d-none" aria-live="polite"></p>
+
+            <!-- desktop: click to take the mouse -->
+            <button id="click-to-play" class="click-to-play d-none" type="button">اضغط هنا عشان تكمّل اللعب</button>
+
+            <!-- phone controls -->
+            <div id="stick" class="stick" aria-hidden="true"><div id="stick-knob" class="stick-knob"></div></div>
+            <button id="act-button" class="act-button d-none" type="button">E</button>
+
+            <!-- face-to-face talk (js/dialogue.js) -->
+            <aside id="dialogue" class="dialogue d-none" aria-live="polite">
+                <div class="dialogue-body">
+                    <p class="dialogue-who tw:m-0"><span id="dialogue-name" class="dialogue-name title-ruqaa"></span> <span class="dialogue-wave" aria-hidden="true"><i></i><i></i><i></i></span></p>
+                    <p id="dialogue-text" class="dialogue-text tw:m-0"></p>
+                    <div id="dialogue-choices" class="dialogue-choices"></div>
+                    <p id="dialogue-next" class="dialogue-next d-none">كمّل ◂ <kbd>Space</kbd></p>
+                </div>
+            </aside>
+
+            <p id="loading" class="loading d-none">جاري التحميل...</p>
+            <div id="fade" class="fade-black" aria-hidden="true"></div>
+        </div>
+
+        <!-- the opening film plays on top of the 3D world (js/intro.js) -->
+        <div id="cine" class="cine d-none">
+            <div id="cine-black" class="cine-black"></div>
+            <p id="cine-title" class="cine-title title-ruqaa"></p>
+            <div id="cine-caption" class="cine-caption d-none">
+                <p id="cine-name" class="cine-name tw:m-0"></p>
+                <p id="cine-text" class="tw:m-0"></p>
+            </div>
+            <button id="cine-skip" class="btn btn-sm btn-outline-light cine-skip" type="button">تخطّي ⏭</button>
+        </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SCREEN 3: THE END                                      -->
+    <!-- ===================================================== -->
+    <section id="screen-end" class="screen d-none tw:min-h-screen tw:p-4 tw:py-10" aria-labelledby="end-title">
+        <div class="case-folder tw:max-w-2xl tw:mx-auto tw:p-6 tw:md:p-10 tw:text-center tw:relative">
+            <p class="folder-tab">ملف رقم ١٩٢٧/٣</p>
+            <p class="stamp stamp-closed" aria-hidden="true">CLOSED</p>
+
+            <h2 id="end-title" class="title-ruqaa tw:text-4xl tw:mb-4">الملف اتقفل</h2>
+
+            <dl class="result-grid tw:grid tw:grid-cols-2 tw:gap-3 tw:text-start">
+                <dt>السكور</dt>            <dd id="end-score">0</dd>
+                <dt>حكمك على المتهمين</dt>  <dd id="end-correct">0 من 4</dd>
+                <dt>الرتبة</dt>             <dd id="end-rank" class="fw-bold">مخبر مبتدئ</dd>
+            </dl>
+            <p id="end-rank-comment" class="tw:mt-3 tw:text-sepia"></p>
+
+            <h3 class="title-ruqaa tw:text-2xl tw:mt-8">أحسن التحقيقات</h3>
+            <div class="table-responsive">
+                <table class="table table-sm leaderboard tw:text-start">
+                    <thead><tr><th scope="col">#</th><th scope="col">السكور</th><th scope="col">الرتبة</th><th scope="col">التاريخ</th></tr></thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+            </div>
+
+            <button id="after-days" class="btn btn-outline-dark tw:mt-6" type="button">بعد الحكم بأيام...</button>
+
+            <!-- Final scene: fiction, labelled as the author's imagination (Omar's decision) -->
+            <div id="final-scene" class="final-scene d-none tw:mt-6 tw:text-start" aria-live="polite">
+                <p class="fiction-label">مشهد تخيلي من وحي خيال المؤلف</p>
+                <div class="notebook tw:p-4">
+                    <p id="end-accusation" class="fw-bold"></p>
+                    <p>الأربعة اتحاكموا في تلات محاكم مختلفة. جاكويل بس اللي اتعدم، والباقيين محدش عرف أحكامهم.</p>
+                    <p>وكل واحد فيهم قال لآخر يوم: «أنا ماطعنتش». والتاريخ عمره ما عرف مين اللي مسك السكينة.</p>
+                    <p class="title-ruqaa tw:text-2xl tw:text-blood">ولو اللي طعن... لسه عايش؟</p>
+                    <p class="stamp-not-yet">NOT YET</p>
+                </div>
+                <p class="to-be-continued title-ruqaa">يُتبع...</p>
+            </div>
+
+            <div class="tw:flex tw:flex-wrap tw:justify-center tw:gap-2 tw:mt-6">
+                <a class="btn btn-outline-dark" href="case-file.html">📁 ملف القضية الحقيقي</a>
+                <button id="play-again" class="btn btn-dark" type="button">العب تاني</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ========================================================= -->
+<!-- MODAL: HOW TO PLAY + OLD WORDS (opens after the briefing, and from the ❓ button) -->
+<!-- ========================================================= -->
+<div class="modal fade" id="guide-modal" tabindex="-1" aria-labelledby="guide-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content case-card">
+            <div class="modal-header border-0">
+                <h2 id="guide-title" class="title-ruqaa tw:text-3xl tw:m-0">هتعمل إيه؟</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اقفل"></button>
+            </div>
+            <div class="modal-body tw:px-6 tw:pb-6">
+                <ol class="guide-steps">
+                    <li><strong>الفيلا:</strong> لف في الأوض. كل دليل جنبه رقم أصفر على الأرض. قرّب منه واضغط <kbd>E</kbd>. واتكلم مع إلفير هانم والبواب. محتاج ٦ أدلة.</li>
+                    <li><strong>العربية:</strong> لما تخلص الأدلة، اركب عربية البوليس اللي على باب الفيلا. هتوديك قسم الجيزة.</li>
+                    <li><strong>القسم:</strong> كل متهم هيقول جملة. لو كداب: اضغط <strong>«خدوه على الحجز»</strong> واختار الدليل اللي بيكدّبه. ولو مفيش ولا دليل في النوتة بيكدّب كلامه، يبقى صادق: اضغط <strong>«سيبوه يمشي»</strong>. كل غلطة بـ٣٠ ثانية.</li>
+                    <li><strong>الآخر:</strong> قول مين اللي مسك السكينة.</li>
+                </ol>
+
+                <h3 class="tw:text-lg fw-bold tw:mt-4">كلمات قديمة</h3>
+                <dl class="glossary">
+                    <dt>الأوتومبيل</dt>  <dd>العربية.</dd>
+                    <dt>الشوفير</dt>     <dd>السواق.</dd>
+                    <dt>الكونتيسة</dt>   <dd>لقب ست من عيلة أوروبية نبيلة. خريستو بقى سواقها بعد ما شيكوريل رفده.</dd>
+                    <dt>الخواجة</dt>     <dd>الأجنبي. هنا يقصدوا شيكوريل.</dd>
+                    <dt>الحكمدار</dt>    <dd>رئيس البوليس في المدينة.</dd>
+                    <dt>القيسي باشا</dt> <dd>محمود فهمي القيسي، المحقق الحقيقي في القضية. إنت مساعده.</dd>
+                    <dt>الشاويش</dt> <dd>رتبة في البوليس زمان، زي الرقيب. الشاويش حسنين بيساعدك في القسم.</dd>
+                    <dt>باشا / بيه / أفندي</dt> <dd>ألقاب احترام زمان.</dd>
+                    <dt>البنج</dt>       <dd>سائل بيخلّي الواحد يغيب عن الوعي، زي اللي في العمليات.</dd>
+                    <dt>الحجز</dt>       <dd>أوضة الحبس في القسم.</dd>
+                </dl>
+                <button type="button" class="btn btn-dark w-100 tw:mt-4" data-bs-dismiss="modal">فهمت، يلا</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL: THE DETECTIVE'S NOTEBOOK (clues found)              -->
+<!-- ========================================================= -->
+<div class="modal fade" id="notebook-modal" tabindex="-1" aria-labelledby="notebook-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content case-card">
+            <div class="modal-header border-0">
+                <h2 id="notebook-title" class="title-ruqaa tw:text-3xl tw:m-0">نوتة المحقق</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اقفل"></button>
+            </div>
+            <div class="modal-body tw:px-6 tw:pb-6">
+                <h3 class="tw:text-lg fw-bold">الأدلة اللي لقيتها</h3>
+                <p class="tw:text-sepia">في القسم: لو متهم كدب، ابعته الحجز بالدليل اللي بيكدّبه.</p>
+                <ol id="clue-list" class="clue-list"><li class="tw:text-sepia">لسه مفيش أدلة.</li></ol>
+                <h3 class="tw:text-lg fw-bold tw:mt-4">أقوال المتهمين</h3>
+                <ol id="statement-list" class="clue-list"><li class="clue-empty">لسه محدش اتحقق معاه.</li></ol>
+                <div class="tw:flex tw:flex-wrap tw:gap-2 tw:mt-4">
+                    <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#contradictions-modal">
+                        📂 ملف التناقضات <span id="contradictions-badge" class="badge text-bg-danger">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL: CONTRADICTIONS FILE                                  -->
+<!-- ========================================================= -->
+<div class="modal fade" id="contradictions-modal" tabindex="-1" aria-labelledby="contradictions-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content case-card">
+            <div class="modal-header border-0">
+                <h2 id="contradictions-title" class="title-ruqaa tw:text-3xl tw:m-0">ملف التناقضات</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اقفل"></button>
+            </div>
+            <div class="modal-body tw:px-6 tw:pb-6">
+                <p class="tw:text-sepia">الحاجات دي المصادر نفسها مختلفة فيها. مالهاش إجابة واحدة.</p>
+                <div id="contradictions-list" class="tw:grid tw:gap-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL: FINAL ACCUSATION                                    -->
+<!-- ========================================================= -->
+<div class="modal fade" id="accuse-modal" tabindex="-1" aria-labelledby="accuse-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content case-card">
+            <div class="modal-header border-0">
+                <h2 id="accuse-title" class="title-ruqaa tw:text-3xl tw:m-0">مين اللي مسك السكينة؟</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اقفل"></button>
+            </div>
+            <div class="modal-body tw:px-6 tw:pb-6">
+                <p>موراماركو اعترف إن أربعة دخلوا الفيلا. وكل واحد فيهم بيقول «أنا ماطعنتش». إنت شايف مين؟</p>
+                <div class="d-grid gap-2" id="accuse-options">
+                    <button class="btn btn-outline-dark" type="button" data-accused="jacoel">داريو جاكويل <small class="d-block tw:text-sepia">أنكر إنه يعرفهم، وبعدين اعترف إنه كان معاهم</small></button>
+                    <button class="btn btn-outline-dark" type="button" data-accused="moramarco">إدواردو موراماركو <small class="d-block tw:text-sepia">الشوفير اللي فتحلهم البيت</small></button>
+                    <button class="btn btn-outline-dark" type="button" data-accused="christo">أنستي خريستو <small class="d-block tw:text-sepia">الشوفير القديم اللي اترفد، ورفض يتكلم</small></button>
+                    <button class="btn btn-outline-dark" type="button" data-accused="dagaro">جريمالدي داجارو <small class="d-block tw:text-sepia">صاحب موراماركو، اسمه جه في الاعتراف بس</small></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL: CLIFFHANGER / STORY MOMENT                          -->
+<!-- ========================================================= -->
+<div class="modal fade" id="story-modal" tabindex="-1" aria-labelledby="story-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content story-card">
+            <div class="modal-body tw:p-8 tw:text-center">
+                <h2 id="story-title" class="title-ruqaa tw:text-3xl">...</h2>
+                <p id="story-text" class="story-text tw:mt-4"></p>
+                <button type="button" class="btn btn-light tw:mt-4" data-bs-dismiss="modal">كمّل</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (modals), then our game as ES modules (Lecture 09: type="module") -->
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
+<script type="importmap">
+{
+    "imports": {
+        "three": "./assets/vendor/three/three.module.js",
+        "three/addons/": "./assets/vendor/three/addons/"
+    }
+}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

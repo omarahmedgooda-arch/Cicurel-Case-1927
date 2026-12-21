@@ -1,0 +1,280 @@
+{
+  "_about": "Every voiced line in the game (kept few on purpose: the free AI Studio limit). tools/generate_voices.py turns each line into <id>.mp3 with Gemini TTS. 'voice' = a native voice from the Gemini voice library (ar-EG = Egyptian, it-IT = Italian). 'style' = how to deliver THIS line (never accent or age: the voice already has them).",
+  "model": "gemini-3.8-flash-tts",
+  "cast": {
+    "narrator": "ar-eg-podcaster-3",
+    "detective": "ar-eg-storyteller-8",
+    "kaissi": "ar-eg-advisor-7",
+    "caller": "ar-eg-podcaster-5",
+    "elvire": "ar-eg-advisor-11",
+    "doorman": "ar-eg-assistant-3",
+    "jacoel": "ar-eg-storyteller-3",
+    "christo": "ar-eg-csagent-6",
+    "moramarco": "it-it-storyteller-3",
+    "whisper": "it-it-training-8",
+    "bishara": "ar-eg-tutor-12",
+    "officer": "ar-eg-assistant-1",
+    "record": "ar-eg-storyteller-1",
+    "sergeant": "ar-eg-storyteller-1"
+  },
+  "lines": [
+    {
+      "id": "intro_01",
+      "who": "narrator",
+      "style": "mysterious storyteller, low and calm, natural pace",
+      "text": "سولومون شيكوريل... صاحب أكبر محلات في مصر. راجل غني، وكل الناس عارفاه."
+    },
+    {
+      "id": "intro_02",
+      "who": "narrator",
+      "style": "mysterious, tension rising at the end, natural pace",
+      "text": "كان مستني خزنة جديدة توصل فيلته في الجيزة الصبح... <short pause> بس في ناس ماكانتش ناوية تستنى الصبح."
+    },
+    {
+      "id": "intro_03",
+      "who": "whisper",
+      "style": "urgent nervous whisper, fast",
+      "text": "Quick... the drawer!"
+    },
+    {
+      "id": "intro_04",
+      "who": "caller",
+      "style": "out of breath and worried, on an old telephone, fast",
+      "text": "كمال أفندي! الخواجة شيكوريل اتقتل في فيلته... والقيسي باشا مستنيك هناك حالًا!"
+    },
+    {
+      "id": "kaissi_01",
+      "who": "kaissi",
+      "style": "firm, serious senior police officer, normal pace",
+      "text": "صباح الخير يا كمال أفندي. الخواجة شيكوريل اتقتل في أوضة نومه، ومجوهراته اتسرقت."
+    },
+    {
+      "id": "kaissi_02",
+      "who": "kaissi",
+      "style": "firm and pressing, a warning, normal pace",
+      "text": "قدامك لحد المغرب. لو مالقيناش حاجة، الحكمدار هيقفل الملف ويقول حرامية وهربوا."
+    },
+    {
+      "id": "elvire_02",
+      "who": "elvire",
+      "style": "shaken widow, quiet and tired voice, normal pace",
+      "text": "حطوا على وشي منديل فيه بنج يا مسيو. قبل ما أغيب، سمعتهم بيتكلموا إنجليزي مكسّر... وطلياني."
+    },
+    {
+      "id": "moramarco_01",
+      "who": "moramarco",
+      "style": "nervous, defensive, a foreigner speaking simple Arabic, normal pace",
+      "text": "أنا نام طول الليل، فيرو! والله ما شفت حاجة يا باشا."
+    },
+    {
+      "id": "moramarco_02",
+      "who": "moramarco",
+      "style": "breaking down, desperate, a foreigner speaking simple Arabic",
+      "text": "أنا دخلت... بس أنا ما طعنتش! مش أنا!"
+    },
+    {
+      "id": "doorman_01",
+      "who": "doorman",
+      "style": "simple old doorman telling a secret, low voice, normal pace",
+      "text": "أوتومبيل الكونتيسة الكبير كان واقف على الناصية يا بيه، بعد نص الليل."
+    },
+    {
+      "id": "final_02",
+      "who": "detective",
+      "style": "quiet, thoughtful, chilling realization, normal pace",
+      "text": "الأربعة قالوا «أنا ماطعنتش»... <short pause> ولو اللي طعن لسه عايش؟"
+    },
+    {
+      "id": "kaissi_10",
+      "who": "kaissi",
+      "style": "firm, giving an order, normal pace",
+      "text": "محدش كسر باب ولا شباك، يعني حد من جوه ساعدهم. قبضنا على تلاتة وخدناهم القسم. لِم الأدلة الأول، عشان تعرف مين فيهم بيكدب."
+    },
+    {
+      "id": "sergeant_01",
+      "who": "sergeant",
+      "style": "serious, low voice in a police station, normal pace",
+      "text": "أهلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوه، وكل واحد هيقول روايته... ولو كدب، ابعته الحجز بالدليل."
+    },
+    {
+      "id": "bishara_01",
+      "who": "bishara",
+      "style": "calm polite merchant, a little worried, normal pace",
+      "text": "أنا تاجر دهب يا بيه. اشتريت منهم حاجات قديمة من شهور، بس ليلة الحادثة ماكنتش معاهم."
+    },
+    {
+      "id": "bishara_02",
+      "who": "bishara",
+      "style": "relieved and grateful, quiet",
+      "text": "متشكر يا بيه... ربنا يظهر الحق."
+    },
+    {
+      "id": "jacoel_02",
+      "who": "jacoel",
+      "style": "young, arrogant and quick, hiding fear",
+      "text": "أنا ابن تاجر محترم يا بيه. ماعرفش الطليان دول، ولا عمري شفتهم."
+    },
+    {
+      "id": "christo_04",
+      "who": "christo",
+      "style": "calm, cold and unbothered, few words, like a man who will never confess; normal pace",
+      "text": "من ساعة ما الخواجة رفدني، ماروحتش الجيزة. اسأل أي حد."
+    },
+    {
+      "id": "christo_05",
+      "who": "christo",
+      "style": "cold, slow shrug, then closes the subject firmly; no fear",
+      "text": "العربية كانت هناك؟ ماشي. بس أنا مش هتكلم تاني."
+    },
+    {
+      "id": "jacoel_03",
+      "who": "jacoel",
+      "style": "angry burst first, then gives up and admits quietly, still denying the knife",
+      "text": "موراماركو كداب! ... طيب، كنت معاهم. بس السكينة ماكانتش في إيدي."
+    },
+    {
+      "id": "sergeant_02",
+      "who": "sergeant",
+      "style": "quiet aside to a colleague, serious, normal pace",
+      "text": "ده موراماركو، الشوفير الجديد بتاع الخواجة. أوضته في جنب الفيلا، ليها باب لوحدها من الجنينة."
+    },
+    {
+      "id": "sergeant_03",
+      "who": "sergeant",
+      "style": "quiet aside to a colleague, serious, normal pace",
+      "text": "ده خريستو، الشوفير القديم. الخواجة رفده من كام شهر، وبقى شوفير عند الكونتيسة."
+    },
+    {
+      "id": "sergeant_04",
+      "who": "sergeant",
+      "style": "quiet aside to a colleague, a little doubtful at the end, normal pace",
+      "text": "ده يوسف بشارة، تاجر دهب وقريب موراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟"
+    },
+    {
+      "id": "sergeant_05",
+      "who": "sergeant",
+      "style": "quiet aside to a colleague, serious, normal pace",
+      "text": "وده داريو جاكويل. لسه جايبينه حالًا، بعد ما موراماركو قال اسمه."
+    },
+    {
+      "id": "sergeant_06",
+      "who": "sergeant",
+      "style": "pleased at first, then very serious, normal pace",
+      "text": "برافو يا كمال أفندي. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟"
+    },
+    {
+      "id": "obs_knot",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "دي مش عقدة حرامي... دي عقدة واحد بيحزم بضاعة كل يوم."
+    },
+    {
+      "id": "obs_bottle",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "زجاجة بنج فاضية... اللي جه هنا كان ناوي ينيّم الأول."
+    },
+    {
+      "id": "obs_drawer",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "عشرين درج... ومحدش لمس غير درج المجوهرات."
+    },
+    {
+      "id": "obs_torch",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "كشاف تحت سرير الشوفير... واللي نايم مبيحتاجش كشاف."
+    },
+    {
+      "id": "obs_tracks",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "آثار عجل عربية كبيرة على التراب. مش حنطور."
+    },
+    {
+      "id": "obs_window",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "الشباك مقفول من جوه. يعني محدش كسر حاجة عشان يدخل."
+    },
+    {
+      "id": "obs_invoice",
+      "who": "detective",
+      "style": "calm, sharp detective noticing a small detail, confident, normal pace",
+      "text": "فاتورة خزنة جديدة كانت هتتركب الصبح. يعني الحرامية كانوا عارفين إن دي آخر ليلة."
+    },
+    {
+      "id": "officer_01",
+      "who": "officer",
+      "style": "police constable, respectful, standing guard, normal pace",
+      "text": "محدش لمس حاجة في الأوضة يا أفندي. كله زي ما لقيناه."
+    },
+    {
+      "id": "record_moramarco",
+      "who": "record",
+      "style": "police constable reading the official record aloud, firm, normal pace",
+      "text": "موراماركو للحجز: قال إنه كان نايم، والكشاف والقناع كانوا تحت سريره."
+    },
+    {
+      "id": "record_christo",
+      "who": "record",
+      "style": "police constable reading the official record aloud, firm, normal pace",
+      "text": "خريستو للحجز: قال إنه ماقربش من الجيزة، والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا."
+    },
+    {
+      "id": "record_jacoel",
+      "who": "record",
+      "style": "police constable reading the official record aloud, firm, normal pace",
+      "text": "جاكويل للحجز: قال إنه مايعرفهمش، وموراماركو اعترف إنه كان معاهم."
+    },
+    {
+      "id": "record_bishara",
+      "who": "record",
+      "style": "police constable, neutral, letting a man go, normal pace",
+      "text": "بشارة روّح: كلامه صادق، ومفيش أي دليل إنه كان في الفيلا الليلة دي."
+    },
+    {
+      "id": "sergeant_wrong_clue",
+      "who": "sergeant",
+      "style": "impatient, short correction, normal pace",
+      "text": "الدليل ده مالوش علاقة بكلامه يا أفندي."
+    },
+    {
+      "id": "sergeant_wrong_belief",
+      "who": "sergeant",
+      "style": "sharp, annoyed, normal pace",
+      "text": "لأ يا أفندي، ده بيكدب! بص في الأدلة اللي معاك."
+    },
+    {
+      "id": "kaissi_11",
+      "who": "kaissi",
+      "style": "tense, urgent, time is up, normal pace",
+      "text": "المغرب أدّن، والحكمدار عايز اسم دلوقتي: مين اللي مسك السكينة؟"
+    },
+    {
+      "id": "accuse_jacoel",
+      "who": "narrator",
+      "style": "serious documentary narrator, calm, normal pace",
+      "text": "إنت اتهمت جاكويل، والمحكمة المصرية حكمت عليه بالإعدام."
+    },
+    {
+      "id": "accuse_moramarco",
+      "who": "narrator",
+      "style": "serious documentary narrator, calm, normal pace",
+      "text": "إنت اتهمت موراماركو. بس هو إيطالي، فاتحاكم في إيطاليا."
+    },
+    {
+      "id": "accuse_christo",
+      "who": "narrator",
+      "style": "serious documentary narrator, calm, normal pace",
+      "text": "إنت اتهمت خريستو. بس هو يوناني، فاتحاكم في محكمة يونانية في إسكندرية."
+    },
+    {
+      "id": "accuse_dagaro",
+      "who": "narrator",
+      "style": "serious documentary narrator, calm, normal pace",
+      "text": "إنت اتهمت داجارو. بس هو إيطالي، فاتحاكم في إيطاليا، ودوره في الملف صغير."
+    }
+  ]
+}

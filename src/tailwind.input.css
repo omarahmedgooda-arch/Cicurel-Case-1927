@@ -1,0 +1,23 @@
+/*
+  tailwind.input.css - source for css/tailwind.css
+  Build it with:   npm run build:css
+  We import only Tailwind's theme + utilities (no "preflight" reset),
+  because Bootstrap already resets the page.
+  prefix(tw) => every Tailwind class is written tw:class-name
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+
+/* Files Tailwind scans to find the classes we use */
+@source "../index.html";
+@source "../js";
+
+/* Our 1927 colours, usable as tw:bg-paper, tw:text-sepia ... */
+@theme {
+    --color-paper: #efe3c8;
+    --color-ink: #2b2118;
+    --color-sepia: #6b4f32;
+    --color-blood: #7a1c1c;
+    --color-brass: #b08d57;
+}

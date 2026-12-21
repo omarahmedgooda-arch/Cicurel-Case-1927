@@ -1,0 +1,11 @@
+/*
+  layers.css - fixes the "Bootstrap + Tailwind on one page" problem (Lecture 06 warns about it).
+  1) The layer order below says: Bootstrap first (weakest) ... Tailwind utilities last (strongest).
+  2) Bootstrap is imported INSIDE the "bootstrap" layer.
+  3) Tailwind classes use the "tw:" prefix (see src/tailwind.input.css), so names like
+     "container" or "hidden" never mean two different things.
+  css/style.css is not in any layer, so our own styles win over both.
+*/
+@layer bootstrap, theme, base, components, utilities;
+
+@import url("../assets/vendor/bootstrap.rtl.min.css") layer(bootstrap);

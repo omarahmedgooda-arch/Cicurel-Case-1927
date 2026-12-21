@@ -1,0 +1,14 @@
+# Dependencies and local runtime (not part of the source)
+node_modules/
+server/
+tools/__pycache__/
+tools/last_seed.txt
+
+# Secrets: API keys are passed inline only, never saved
+.env
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

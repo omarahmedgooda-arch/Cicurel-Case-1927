@@ -1,0 +1,22 @@
+{
+  "name": "cicurel-case-1927",
+  "version": "1.0.0",
+  "description": "Cicurel Case 1927 - 3D detective investigation web game",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i src/tailwind.input.css -o css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i src/tailwind.input.css -o css/tailwind.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "three": "^0.187.0"
+  },
+  "private": true
+}
