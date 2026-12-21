@@ -126,6 +126,15 @@ MariaDB zip مفكوك في: server\mariadb\
 http://localhost:8000/
 ```
 
+### الطريقة 3: استضافة مجانية (InfinityFree)
+1. اعمل حساب وموقع جديد، ومن صفحة MySQL Databases اعمل داتابيز.
+2. اعمل ملف الداتابيز بباسورد أدمن جديد، وارفعه من phpMyAdmin (Import):
+   ```
+   php tools/build_hosting_sql.php "new-admin-password" > hosting.sql
+   ```
+3. ارفع ملفات اللعبة جوه `htdocs` (من غير `docs` و `src` و `tools`).
+4. انسخ `includes/config.local.example.php` باسم `config.local.php` واكتب فيه بيانات الداتابيز اللي في لوحة الاستضافة.
+
 ### Admin
 حساب الأدمن الافتراضي (غيّره بعد أول دخول):
 ```

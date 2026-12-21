@@ -9,3 +9,10 @@ $DB_PORT = 3307;
 $DB_NAME = 'cicurel_case';
 $DB_USER = 'root';
 $DB_PASS = '';
+
+// On a real hosting server (e.g. InfinityFree) the database values are different.
+// Put them in config.local.php next to this file: it is never uploaded to GitHub,
+// so the hosting password stays private.
+if (file_exists(__DIR__ . '/config.local.php')) {
+    require __DIR__ . '/config.local.php';
+}

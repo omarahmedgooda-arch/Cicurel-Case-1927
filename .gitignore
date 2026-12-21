@@ -12,3 +12,4 @@ tools/last_seed.txt
 .DS_Store
 Thumbs.db
 .vscode/
+includes/config.local.php
