@@ -380,11 +380,13 @@ function switchOffGramophone(info) {
     ui.toast('سكت الجرامافون. كده أحسن، عشان أعرف أفكر.');
 }
 
-// The song is very low in the whole house, and a bit louder next to the gramophone
+// The song is heard ONLY right next to the gramophone (closer than 3 metres); silent elsewhere
+const GRAMOPHONE_RANGE = 3;
 setInterval(() => {
     if (!state || gramophoneOff || state.level !== 'villa' || !engine.level.gramophone) return;
     const distance = engine.camera.position.distanceTo(engine.level.gramophone.position);
-    audio.setGramophoneVolume(Math.max(0.03, 0.22 - distance * 0.025));
+    const nearness = Math.max(0, 1 - distance / GRAMOPHONE_RANGE);   // 1 = touching it, 0 = 3 m away
+    audio.setGramophoneVolume(0.12 * nearness);
 }, 250);
 
 // ---------------------------------------------------------------
