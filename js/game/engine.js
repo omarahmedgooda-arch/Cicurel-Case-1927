@@ -93,6 +93,19 @@ export class Engine {
         setWindowSky(day);
     }
 
+    // As the clock runs out the afternoon turns into sunset (progress 0 = start, 1 = maghrib).
+    // The last third of the game the sky and the sunlight slowly go orange.
+    setSunset(progress) {
+        if (this.scene.background.getHexString() === '05070d') return;   // the night intro
+        const t = Math.min(1, Math.max(0, (progress - 0.4) / 0.6));
+        const mix = (day, dusk) => new THREE.Color(day).lerp(new THREE.Color(dusk), t);
+        this.scene.background.copy(mix('#a9c4dc', '#e0905a'));
+        this.scene.fog.color.copy(mix('#c9d3d8', '#d49a72'));
+        this.sun.color.copy(mix('#fff1d6', '#ff9a50'));
+        this.sky.color.copy(mix('#dfe8f0', '#f0b080'));
+        this.sky.intensity = 1.6 - 0.5 * t;
+    }
+
     async loadAssets() {
         const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
         const load = (file) => loader.loadAsync(`assets/models/${file}`).then((g) => g.scene).catch(() => null);
@@ -158,7 +171,7 @@ export class Engine {
     // What is in front of the player? (centre of the screen, within reach)
     findFocus() {
         if (!this.player.enabled) return null;
-        const targets = [...this.level.interactables, ...Object.values(this.people).map((p) => p.hitbox)];
+        const targets = [...this.level.interactables, ...Object.values(this.people).map((p) => p.hitbox).filter((h) => h.userData.interact)];
         this.raycaster.setFromCamera({ x: 0, y: 0 }, this.camera);
         this.raycaster.far = REACH;
         // walls hide things behind them: include them in the test

@@ -2,8 +2,9 @@
 // the story (story.js) and the server (api.js).
 // Pattern from Lecture 08: keep the state in one object -> change it -> render the HUD.
 //
-// Flow: start -> intro film -> Kaissi Pasha briefs you at the villa gate
-// -> ACT 1: walk around the villa and collect the 6 clues (objects + 2 witnesses)
+// Flow: start -> intro film -> Kaissi Pasha briefs you at the villa gate, then leaves
+// -> ACT 1: task 1 switch off the gramophone, task 2 talk to the guard (he salutes, then leaves),
+//    then collect the 6 clues (objects + 2 witnesses)
 // -> the police car takes you to the Giza police station
 // -> ACT 2: the interrogation room. Each suspect makes ONE claim (from MySQL):
 //    if it is a lie, object with the clue that breaks it (an officer locks him in the cell);
@@ -17,8 +18,10 @@ import * as dialogue from './dialogue.js';
 import { PEOPLE } from './dialogue.js';
 import { playIntro } from './intro.js';
 import { Engine, webglAvailable } from './game/engine.js';
+import { drawMap } from './minimap.js';
 import {
-    BRIEFING, WITNESS_LINES, OBSERVATIONS, OFFICER_LINE, STATION_INTRO, SUSPECT_INTROS, JAIL_REASONS,
+    BRIEFING, DETECTIVE_ASKS, WITNESS_LINES, OBSERVATIONS, OFFICER_LINE, GRAMOPHONE_OFF,
+    STATION_INTRO, SUSPECT_INTROS, JAIL_REASONS,
     WRONG_CLUE, WRONG_BELIEF, BEFORE_ACCUSE, CONTRADICTION_AFTER, TIME_UP, ACCUSATION_LINES, FINAL_LINE,
 } from './story.js';
 
@@ -31,6 +34,7 @@ const storyModal = Modal.getOrCreateInstance('#story-modal');
 const notebookModal = Modal.getOrCreateInstance('#notebook-modal');
 const accuseModal = Modal.getOrCreateInstance('#accuse-modal');
 const guideModal = Modal.getOrCreateInstance('#guide-modal');
+const pauseModal = Modal.getOrCreateInstance('#pause-modal');
 
 const VILLA_PEOPLE = ['kaissi', 'elvire', 'doorman', 'officer'];
 
@@ -49,6 +53,8 @@ function newState(caseData, timeLeft) {
         solved: new Set(),           // ids of the suspects the player read right
         statements: [],              // what each questioned suspect said (shown in the notebook)
         contradictions: [],
+        gramophoneOff: false,        // task 1: switch off the gramophone
+        guardHeard: false,           // task 2: talk to the guard in the bedroom
         score: 0,
         timeLeft,
         timerId: null,
@@ -89,7 +95,7 @@ async function startGame() {
         if (!engine) {
             engine = new Engine($('#world'));
             engine.onFocus = showFocus;
-            engine.onArea = (area) => ui.renderArea(area?.label ?? '');
+            engine.onArea = onArea;
             await engine.loadAssets();
         }
         // one request after the other: both touch the PHP session cookie
@@ -110,6 +116,7 @@ async function startGame() {
             startAmbience('villa');
         }
         await briefing();
+        kaissiLeaves();
         await showGuide();
 
         // the film and the briefing took time: ask the server for a fresh clock
@@ -140,6 +147,14 @@ async function briefing() {
     await dialogue.run(BRIEFING, { actor: kaissi });
     dialogue.close();
     kaissi.lookAt(null);
+}
+
+// After the briefing Kaissi Pasha goes back to the station: he walks out of the gate and is gone
+async function kaissiLeaves() {
+    const kaissi = engine.people.kaissi;
+    if (!kaissi) return;
+    await kaissi.walkTo([{ x: 1.4, z: 17.2 }, { x: 1.4, z: 21.8 }, { x: 4, z: 25.2 }, { x: 16, z: 25.2 }], 1.3);
+    if (engine.people.kaissi === kaissi) engine.removePerson('kaissi');
 }
 
 // "How to play" + the old words: once after the briefing (it can be opened again with ❓)
@@ -178,10 +193,13 @@ function renderAll() {
     $('#accuse-button').disabled = !canAccuse() || state.finished;
 }
 
-// "What should I do now?" - always visible, so the player is never lost
+// "What should I do now?" - always visible, so the player is never lost.
+// In the villa the steps come in order: gramophone, guard, then the clues.
 function objective() {
     if (canAccuse()) return 'قول مين اللي مسك السكينة: زرار ⚖️ الاتهام';
     if (state.level === 'station') return 'اسمع كل متهم: الكداب على الحجز بالدليل، والصادق سيبه يمشي';
+    if (!state.gramophoneOff) return 'أول حاجة: ادخل الفيلا واقفل الجرامافون اللي في الصالة';
+    if (!state.guardHeard) return 'كلّم العسكري اللي واقف في أوضة النوم';
     const missing = missingVillaClues();
     if (missing.length === 0) return 'اركب عربية البوليس اللي برة باب الفيلا: رايحين قسم الجيزة';
     return `دوّر على الدليل اللي بعده في: ${missing[0].place}`;
@@ -203,11 +221,15 @@ function showFocus(info) {
 // ---------------------------------------------------------------
 // Timer (the server also counts the time; this one is for the screen)
 // ---------------------------------------------------------------
+const TOTAL_TIME = 900;   // 15 minutes (the same limit as the server)
+
 function startTimer() {
     clearInterval(state.timerId);
     state.timerId = setInterval(() => {
         state.timeLeft = Math.max(0, state.timeLeft - 1);
         ui.renderTimer(state.timeLeft);
+        engine.setSunset(1 - state.timeLeft / TOTAL_TIME);
+        if (state.timeLeft === 300) ui.toast('الشمس بتميل... فاضل خمس دقايق على المغرب.', 4);
         if (state.timeLeft === 60) audio.startLayer('heartbeat');
         if (state.timeLeft === 0) {
             clearInterval(state.timerId);
@@ -280,6 +302,7 @@ async function talkTo(info, person) {
         return;
     }
     if (info.id === 'officer') {
+        if (state.guardHeard) return;   // he already answered and is on his way out
         await officerTalk(person);
         return;
     }
@@ -292,6 +315,7 @@ async function talkTo(info, person) {
     setMode('talk');
     person?.lookAt(engine.camera.position);
     if (person) await engine.lookAtSmooth(person.headPosition(), 0.45);
+    await dialogue.say(DETECTIVE_ASKS[info.id]);   // the detective asks first, in his own words
     person?.gesture('Interact');
     await dialogue.say(line);
     dialogue.close();
@@ -301,18 +325,34 @@ async function talkTo(info, person) {
     play();
 }
 
-// The officer stops his walk, turns to the player, says what he knows, then goes back to guarding
+// The guard turns to the player, salutes, answers, then leaves the villa for good (task 2)
 async function officerTalk(officer) {
     setMode('talk');
-    officer.talking = true;
-    officer.stop();
     officer.lookAt(engine.camera.position);
     await engine.lookAtSmooth(officer.headPosition(), 0.45);
+    officer.salute(1.6);
+    await dialogue.say(DETECTIVE_ASKS.officer);
     await dialogue.say(OFFICER_LINE);
     dialogue.close();
     officer.lookAt(null);
-    officer.talking = false;
+    state.guardHeard = true;
+    officer.hitbox.userData.interact = null;   // nothing more to ask him: he is leaving
+    renderAll();
     play();
+    await officer.walkTo(engine.level.officerExit, 1.4);
+    if (engine.people.officer === officer) engine.removePerson('officer');
+}
+
+// The first time the player walks into the bedroom, the guard salutes him
+function onArea(area) {
+    ui.renderArea(area?.label ?? '');
+    const officer = engine.people.officer;
+    if (area?.name === 'bedroom' && officer && !state?.guardHeard && !officer.saluted) {
+        officer.saluted = true;
+        officer.lookAt(engine.camera.position);
+        officer.salute(1.8);
+        setTimeout(() => officer.lookAt(null), 2500);
+    }
 }
 
 // Every disputed fact appears once, after a clue or after a suspect
@@ -349,8 +389,8 @@ async function driveToStation() {
 function enterLevel(name) {
     state.level = name;
     engine.showLevel(name, name === 'villa' ? VILLA_PEOPLE : ['sergeant']);
-    if (name === 'villa') engine.people.officer.patrol(engine.level.officerRoute);
     engine.setTimeOfDay('day');
+    engine.setSunset(1 - state.timeLeft / TOTAL_TIME);
     $('#torch-button').setAttribute('aria-pressed', engine.torchOn);
     startAmbience(name);
     renderAll();
@@ -363,30 +403,32 @@ function startAmbience(levelName) {
     audio.startLayer('drone');
     if (levelName === 'villa') {
         audio.startLayer('clock');
-        if (!gramophoneOff) audio.startGramophone();
+        if (!state.gramophoneOff) audio.startGramophone();
     } else {
         audio.stopGramophone();
     }
 }
 
-// Switched off once = off for the rest of the game (it never starts again)
-let gramophoneOff = false;
+// Task 1. Switched off once = off for the rest of the game (it never starts again)
 function switchOffGramophone(info) {
-    gramophoneOff = true;
+    state.gramophoneOff = true;
     audio.stopGramophone();
     audio.sfx.stamp();
     info.kind = 'inspect';
     info.label = 'الجرامافون (مقفول)';
-    ui.toast('سكت الجرامافون. كده أحسن، عشان أعرف أفكر.');
+    remark(GRAMOPHONE_OFF.text, GRAMOPHONE_OFF.voice);
+    renderAll();
 }
 
-// The song is heard ONLY right next to the gramophone (closer than 3 metres); silent elsewhere
-const GRAMOPHONE_RANGE = 3;
+// The song: silent outside the house, quiet inside it, louder as you walk up to the gramophone
+const GRAMOPHONE_RANGE = 4;   // metres
 setInterval(() => {
-    if (!state || gramophoneOff || state.level !== 'villa' || !engine.level.gramophone) return;
+    if (!state || state.gramophoneOff || state.level !== 'villa' || !engine.level.gramophone) return;
+    const { x, z } = engine.camera.position;
+    const inside = engine.level.isIndoors(x, z);
     const distance = engine.camera.position.distanceTo(engine.level.gramophone.position);
-    const nearness = Math.max(0, 1 - distance / GRAMOPHONE_RANGE);   // 1 = touching it, 0 = 3 m away
-    audio.setGramophoneVolume(0.12 * nearness);
+    const nearness = Math.max(0, 1 - distance / GRAMOPHONE_RANGE);   // 1 = touching it, 0 = 4 m away
+    audio.setGramophoneVolume(inside ? 0.025 + 0.13 * nearness : 0);
 }, 250);
 
 // ---------------------------------------------------------------
@@ -396,7 +438,7 @@ async function interrogationRoom() {
     setMode('talk');
     const sergeant = engine.people.sergeant;
     await engine.lookAtSmooth(sergeant.headPosition(), 0.6);
-    sergeant.gesture('Interact');
+    sergeant.salute(1.8);                   // he salutes his superior first
     await dialogue.say(STATION_INTRO);
 
     for (const question of state.caseData.questions) {
@@ -545,6 +587,35 @@ async function answer(question, clueId, suspect) {
 }
 
 // ---------------------------------------------------------------
+// Pause: the clock stops here AND on the server (so the time cannot be cheated)
+// ---------------------------------------------------------------
+async function pauseGame() {
+    if (!state || state.finished || !state.timerId || state.paused) return;
+    state.paused = true;
+    clearInterval(state.timerId);
+    state.timerId = null;
+    pauseModal.show();
+    try {
+        await api.pauseGame(true);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+async function resumeGame() {
+    if (!state?.paused) return;
+    state.paused = false;
+    try {
+        const result = await api.pauseGame(false);
+        state.timeLeft = result.time_left;
+    } catch (error) {
+        console.error(error);
+    }
+    ui.renderTimer(state.timeLeft);
+    startTimer();
+}
+
+// ---------------------------------------------------------------
 // Story moments (Bootstrap shows one modal at a time)
 // ---------------------------------------------------------------
 function showStory(story, afterClose = null) {
@@ -612,6 +683,7 @@ window.addEventListener('keydown', (event) => {
     if (event.code === 'KeyE' && state.mode === 'walk') interact();
     if (event.code === 'KeyN' && (state.mode === 'walk' || document.querySelector('#notebook-modal.show'))) notebookModal.toggle();
     if (event.code === 'KeyF') toggleTorch();
+    if (event.code === 'KeyP') pauseGame();
 });
 
 // desktop: click the 3D view = take the mouse; when the mouse is already taken, click = E
@@ -634,6 +706,8 @@ function toggleTorch() {
     $('#torch-button').setAttribute('aria-pressed', engine.torchOn);
 }
 $('#torch-button').addEventListener('click', toggleTorch);
+$('#pause-button').addEventListener('click', pauseGame);
+$('#pause-modal').addEventListener('hidden.bs.modal', resumeGame);
 
 $('#mute-button').addEventListener('click', (event) => {
     const muted = audio.toggleMute();
@@ -653,6 +727,29 @@ $('#after-days').addEventListener('click', (event) => {
     audio.voice(FINAL_LINE.voice);
     setTimeout(() => audio.stopLayer('heartbeat'), 8000);
 });
+
+// The small map: where am I, and where is the next thing to do (redrawn 5 times a second)
+setInterval(() => {
+    if (!state || state.finished || !engine?.level) return;
+    drawMap($('#minimap'), engine, mapTargets());
+}, 200);
+
+// Points on the map: the next step is marked bigger; the other things still to do are small dots
+function mapTargets() {
+    if (state.level !== 'villa') return [];
+    const level = engine.level;
+    const where = (object) => object && { x: object.position.x, z: object.position.z };
+    const targets = [];
+    if (!state.gramophoneOff) targets.push(where(level.gramophone));
+    if (!state.guardHeard && engine.people.officer) targets.push(where(engine.people.officer.root));
+    for (const clue of missingVillaClues()) {
+        const person = engine.people[clue.code];
+        const thing = level.interactables.find((o) => o.userData.interact.id === clue.code);
+        targets.push(where(person?.root ?? thing));
+    }
+    if (missingVillaClues().length === 0) targets.push(where(level.car));
+    return targets.filter(Boolean);
+}
 
 // Read-only access for the automatic browser tests
 export const debug = {

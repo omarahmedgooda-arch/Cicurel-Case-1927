@@ -41,10 +41,11 @@ function require_game(): void
 }
 
 // Seconds left on the clock, calculated on the server so it cannot be faked.
-// Wrong objections add penalty seconds.
+// Wrong objections add penalty seconds. A paused game does not lose time.
 function time_left(): int
 {
     $game = $_SESSION['game'];
-    $used = time() - $game['started_at'] + $game['penalty'];
+    $now  = $game['paused_at'] ?? time();   // while paused, the clock stands still
+    $used = $now - $game['started_at'] + $game['penalty'];
     return max(0, TIME_LIMIT_SECONDS - $used);
 }

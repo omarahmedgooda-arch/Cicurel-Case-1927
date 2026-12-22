@@ -79,10 +79,10 @@ export function buildVilla(models) {
         kaissi:    { x: 0, z: 15.8, rotation: 0 },
         elvire:    { x: -2.2, z: 1.5, rotation: 1.2, seated: true },          // on a hall chair, in shock
         doorman:   { x: 2.75, z: 19.6, rotation: -Math.PI / 2, seated: true },  // on his stool by the booth
-        officer:   { x: 3.8, z: 4.6, rotation: Math.PI },                       // guards the bedroom
+        officer:   { x: 4.1, z: 4.4, rotation: -Math.PI / 2 },                  // guards the bedroom, facing its door
     };
-    // the officer walks slowly up and down inside the bedroom, between the door and the window
-    level.officerRoute = [{ x: 3.8, z: 4.6 }, { x: 3.8, z: 1.1 }];
+    // after he has talked, the guard walks out: bedroom door -> hall -> front door -> gate -> street
+    level.officerExit = [{ x: 4.1, z: 3 }, { x: 2.2, z: 3 }, { x: 0.5, z: 4.8 }, { x: 0.5, z: 7.6 }, { x: 0.6, z: 21.8 }, { x: -1.5, z: 25.2 }, { x: -16, z: 25.2 }];
     return level;
 }
 
@@ -254,6 +254,10 @@ function gramophone() {
     horn.position.set(0.05, 0.55, 0.08);
     g.add(horn);
     g.traverse((o) => { o.castShadow = true; });
+    // an invisible box around the whole thing, so aiming at the gap between horn and box still works
+    const aim = F.box(0.46, 0.85, 0.46, new THREE.MeshBasicMaterial({ visible: false }), 0, 0.42, 0);
+    aim.castShadow = aim.receiveShadow = false;
+    g.add(aim);
     return g;
 }
 
@@ -292,10 +296,27 @@ function dressing(level) {
     level.interactive(chest, { kind: 'evidence', id: 'drawer', label: 'الدرج المفتوح' });
     marker(level, 3, 6.85, -3.05);
     put(level, F.wardrobe(), 8.6, -2, -Math.PI / 2, [1.4, 0.6]);
-    const mirror = F.box(0.8, 1.6, 0.03, M.mirror(), 3.1, 1.3, -2);
-    mirror.rotation.y = Math.PI / 2;
-    level.add(mirror);
+    put(level, dressingTable(), 3.35, -2, Math.PI / 2, [1.1, 0.5]);   // Madame's dressing table, against the wall
     lamp(level, 6, 2.6, -2, 0xffb070, 3, 6);
+}
+
+// A dressing table (تسريحة): a small wooden table with a framed oval mirror standing on it
+function dressingTable() {
+    const g = new THREE.Group();
+    const wood = M.darkWood();
+    g.add(F.box(1.1, 0.06, 0.5, wood, 0, 0.75, 0));                       // the top
+    for (const x of [-0.5, 0.5]) g.add(F.box(0.08, 0.72, 0.45, wood, x, 0.36, 0));   // the sides
+    g.add(F.box(0.9, 0.16, 0.42, wood, 0, 0.64, 0));                       // the small drawer
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 8, 32), M.brass());
+    frame.scale.set(0.8, 1.15, 1);
+    frame.position.set(0, 1.25, -0.2);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.35, 32), M.mirror());
+    glass.scale.set(0.8, 1.15, 1);
+    glass.position.set(0, 1.25, -0.21);
+    g.add(frame, glass);
+    g.add(F.box(0.05, 0.12, 0.05, wood, 0, 0.84, -0.2));                   // the mirror's foot
+    g.add(F.cylinder(0.04, 0.05, 0.12, M.brass(), 0.35, 0.84, 0.05, 12));   // a perfume bottle
+    return g;
 }
 
 function study(level) {
@@ -318,31 +339,54 @@ function study(level) {
 }
 
 function chauffeur(level) {
-    put(level, F.ironBed(), -7.6, -2.6, Math.PI / 2, [1.95, 0.95]);
-    // EVIDENCE: a torch and a black cloth mask hidden under the bed (the iron bed is open underneath)
+    // the bed stands against the far wall, away from the door, so the way in is free
+    put(level, F.ironBed(), -3.55, -2.6, 0, [0.95, 1.95]);
+    // EVIDENCE: a torch and a black cloth mask pushed under the bed; they stick out a little,
+    // so a sharp eye sees them from the middle of the room
     const torch = new THREE.Group();
-    torch.add(F.cylinder(0.035, 0.035, 0.22, M.iron(), 0, 0, 0, 12));
-    torch.add(F.cylinder(0.05, 0.035, 0.06, M.brass(), 0, 0.13, 0, 12));
+    torch.add(F.cylinder(0.04, 0.04, 0.24, M.iron(), 0, 0, 0, 12));
+    torch.add(F.cylinder(0.06, 0.04, 0.07, M.brass(), 0, 0.15, 0, 12));
     torch.rotation.z = Math.PI / 2;
-    torch.position.set(-7.2, 0.04, -2.45);
+    torch.rotation.y = 0.5;
+    torch.position.set(-4.12, 0.05, -2.2);
     level.add(torch);
     level.interactive(torch, { kind: 'evidence', id: 'torch', label: 'الكشاف' });
-    const mask = F.box(0.22, 0.02, 0.16, new THREE.MeshStandardMaterial({ color: '#111', roughness: 1 }), -7.6, 0.02, -2.6);
+    const mask = maskCloth();
+    mask.position.set(-4.15, 0.012, -2.85);
+    mask.rotation.y = -0.4;
     level.add(mask);
     level.interactive(mask, { kind: 'evidence', id: 'torch', label: 'القناع' });
-    marker(level, 4, -6.4, -1.9);
-    // his door opens to the side garden; a sign on it, and one at the corner of the house
-    const sideDoor = put(level, F.door(), -9.45, -2.5, -1.9);
+    marker(level, 4, -4.75, -2.45);
+    // his own door, from the side garden: hinged on the frame, opened outwards
+    const hinge = new THREE.Group();
+    hinge.position.set(-9.1, 0, -2.55);
+    hinge.rotation.y = Math.PI - 0.35;   // closed would be -PI/2; open = swung out into the garden, away from the path
+    const leaf = F.door();
+    leaf.position.x = 0.5;               // the door turns around its edge, not its middle
+    hinge.add(leaf);
+    level.add(hinge);
     const plate = sign('أوضة الشوفير', 1.1, 0.3);
     plate.position.set(-9.12, 2.45, -2);
     plate.rotation.y = -Math.PI / 2;
     level.add(plate);
-    const arrow = sign('← أوضة الشوفير', 1.4, 0.32);
-    arrow.position.set(-9.5, 1.6, 6.6);
-    level.add(arrow);
-    sideDoor.userData.noBlock = true;
     put(level, F.nightstand(), -8.6, -0.6, Math.PI / 2, [0.45, 0.5]);
-    lamp(level, -6, 2.4, -2, 0xffa860, 2.2, 6);
+    lamp(level, -5.2, 2.4, -2.2, 0xffa860, 2.6, 6);
+}
+
+// A black cloth mask with two eye holes, lying flat on the floor
+function maskCloth() {
+    const shape = new THREE.Shape();
+    shape.absellipse(0, 0, 0.16, 0.1, 0, Math.PI * 2);
+    for (const x of [-0.06, 0.06]) {
+        const eye = new THREE.Path();
+        eye.absellipse(x, 0.02, 0.03, 0.018, 0, Math.PI * 2);
+        shape.holes.push(eye);
+    }
+    const mask = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshStandardMaterial({ color: '#141414', roughness: 1, side: THREE.DoubleSide }));
+    mask.rotation.x = -Math.PI / 2;
+    const g = new THREE.Group();
+    g.add(mask);
+    return g;
 }
 
 // The outside of the house: tall windows with green wooden shutters, a stone frame and a small

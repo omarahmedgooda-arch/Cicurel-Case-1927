@@ -40,6 +40,12 @@ export class Level {
         this.areas.push({ name, label, box: [Math.min(x1, x2), Math.min(z1, z2), Math.max(x1, x2), Math.max(z1, z2)] });
     }
 
+    // inside the house = in one of its rooms (not the garden, not the street)
+    isIndoors(x, z) {
+        const area = this.areaAt(x, z);
+        return Boolean(area) && area.name !== 'garden' && area.name !== 'gate';
+    }
+
     areaAt(x, z) {
         return this.areas.find(({ box }) => x >= box[0] && x <= box[2] && z >= box[1] && z <= box[3]) ?? null;
     }

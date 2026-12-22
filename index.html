@@ -46,7 +46,7 @@
             </p>
             <ul class="controls-help tw:text-start tw:mb-6">
                 <li><kbd>W A S D</kbd> امشي &nbsp;·&nbsp; <kbd>الماوس</kbd> بص حواليك &nbsp;·&nbsp; <kbd>Shift</kbd> اجري</li>
-                <li><kbd>E</kbd> اتكلم / افحص &nbsp;·&nbsp; <kbd>N</kbd> النوتة &nbsp;·&nbsp; <kbd>F</kbd> الكشاف</li>
+                <li><kbd>E</kbd> اتكلم / افحص &nbsp;·&nbsp; <kbd>N</kbd> النوتة &nbsp;·&nbsp; <kbd>F</kbd> الكشاف &nbsp;·&nbsp; <kbd>P</kbd> وقّف</li>
                 <li class="tw:text-sepia">على الموبايل: صباعك الشمال يمشّي، واليمين يبص، وزرار E يفحص.</li>
             </ul>
             <button id="start-button" type="button" class="btn btn-dark btn-lg w-100">افتح الملف</button>
@@ -65,7 +65,7 @@
                 <div class="hud-row">
                     <h2 id="game-title" class="title-ruqaa hud-title tw:m-0">قضية شيكوريل</h2>
                     <p id="area-name" class="hud-area tw:m-0"></p>
-                    <span class="hud-timer" title="الوقت لحد المغرب">⏱ <span id="timer">15:00</span></span>
+                    <span class="hud-timer" title="الوقت اللي فاضل لحد المغرب">🌇 المغرب بعد <span id="timer">15:00</span></span>
                     <span class="hud-score">★ <span id="score">0</span></span>
                 </div>
                 <div class="hud-row">
@@ -78,6 +78,7 @@
                     <p class="hud-objective tw:m-0">📌 <span id="objective">اسمع القيسي باشا</span></p>
                 </div>
                 <div class="hud-buttons">
+                    <button id="pause-button" class="btn btn-sm btn-outline-light" type="button" aria-label="وقّف اللعبة">⏸ <kbd>P</kbd></button>
                     <button id="guide-button" class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#guide-modal" aria-label="إزاي ألعب؟">❓</button>
                     <button id="notebook-button" class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="modal" data-bs-target="#notebook-modal">📓 النوتة <kbd>N</kbd></button>
                     <button id="torch-button" class="btn btn-sm btn-outline-light" type="button" aria-pressed="true">🔦 <kbd>F</kbd></button>
@@ -85,6 +86,9 @@
                     <button id="accuse-button" class="btn btn-sm btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#accuse-modal" disabled>⚖️ الاتهام</button>
                 </div>
             </header>
+
+            <!-- small map of the villa: you (arrow) + what is left to do (js/minimap.js) -->
+            <canvas id="minimap" class="minimap" width="150" height="190" aria-label="خريطة الفيلا"></canvas>
 
             <div class="crosshair" aria-hidden="true"></div>
             <p id="prompt" class="prompt d-none" aria-live="polite"></p>
@@ -184,7 +188,8 @@
             </div>
             <div class="modal-body tw:px-6 tw:pb-6">
                 <ol class="guide-steps">
-                    <li><strong>الفيلا:</strong> لف في الأوض. كل دليل جنبه رقم أصفر على الأرض. قرّب منه واضغط <kbd>E</kbd>. واتكلم مع إلفير هانم والبواب. محتاج ٦ أدلة.</li>
+                    <li><strong>الفيلا:</strong> أول حاجة اقفل الجرامافون، وبعدين كلّم العسكري اللي في أوضة النوم. بعد كده دوّر على الأدلة: كل دليل جنبه رقم أصفر على الأرض. قرّب منه واضغط <kbd>E</kbd>. واتكلم مع إلفير هانم وعم حمادة البواب. محتاج ٦ أدلة.</li>
+                    <li><strong>الخريطة:</strong> فوق على الشمال. السهم هو إنت، والنقطة الكبيرة هي الخطوة الجاية.</li>
                     <li><strong>العربية:</strong> لما تخلص الأدلة، اركب عربية البوليس اللي على باب الفيلا. هتوديك قسم الجيزة.</li>
                     <li><strong>القسم:</strong> كل متهم هيقول جملة. لو كداب: اضغط <strong>«خدوه على الحجز»</strong> واختار الدليل اللي بيكدّبه. ولو مفيش ولا دليل في النوتة بيكدّب كلامه، يبقى صادق: اضغط <strong>«سيبوه يمشي»</strong>. كل غلطة بـ٣٠ ثانية.</li>
                     <li><strong>الآخر:</strong> قول مين اللي مسك السكينة.</li>
@@ -271,6 +276,21 @@
                     <button class="btn btn-outline-dark" type="button" data-accused="christo">أنستي خريستو <small class="d-block tw:text-sepia">الشوفير القديم اللي اترفد، ورفض يتكلم</small></button>
                     <button class="btn btn-outline-dark" type="button" data-accused="dagaro">جريمالدي داجارو <small class="d-block tw:text-sepia">صاحب موراماركو، اسمه جه في الاعتراف بس</small></button>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL: PAUSE (the clock stops on the screen and on the server) -->
+<!-- ========================================================= -->
+<div class="modal fade" id="pause-modal" tabindex="-1" aria-labelledby="pause-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content case-card">
+            <div class="modal-body tw:p-8 tw:text-center">
+                <h2 id="pause-title" class="title-ruqaa tw:text-3xl">اللعبة واقفة ⏸</h2>
+                <p class="tw:mt-3">الساعة واقفة لحد ما ترجع.</p>
+                <button type="button" class="btn btn-dark tw:mt-4" data-bs-dismiss="modal">كمّل التحقيق</button>
             </div>
         </div>
     </div>

@@ -24,7 +24,10 @@ export const LOOKS = {
 
 let base = null;
 const SIT_THIGH = -Math.PI / 2;   // bone angles for the sitting pose (radians)
-const SIT_SHIN = Math.PI / 2;   // { man: gltf, woman: gltf }
+const SIT_SHIN = Math.PI / 2;
+// right arm bent up, hand at the temple: the police salute (found by trying angles on the model)
+const SALUTE_UPPER = [1.6, 0.8, -0.6];
+const SALUTE_LOWER = [0, 0, 2.4];
 
 export async function loadPeople() {
     if (base) return base;
@@ -152,20 +155,13 @@ export class Person {
         return new Promise((resolve) => { this.arrived = resolve; });
     }
 
-    // Walk between some points again and again, with a short stop at each one (the officer on guard).
-    // While someone talks to him (talking = true) he stands still.
-    patrol(points, pause = 3) {
-        this.route = points;
-        this.routeIndex = 0;
-        this.routeWait = pause;
-        this.routePause = pause;
-    }
-
-    // stop walking right where he is
-    stop() {
+    // the police salute: the right hand goes up to the forehead for a moment
+    salute(seconds = 1.6) {
         this.path = [];
         this.play('Idle', 0.2);
-        this.arrived?.();
+        this.saluting = true;
+        clearTimeout(this.saluteTimer);
+        this.saluteTimer = setTimeout(() => { this.saluting = false; }, seconds * 1000);
     }
 
     // slowly turn to face a point (the player) - or back home when target is null
@@ -183,8 +179,8 @@ export class Person {
     update(dt) {
         this.mixer.update(dt);
         if (this.seated) this.sitPose();
+        if (this.saluting) this.salutePose();
         if (this.path?.length) this.walkStep(dt);
-        else if (this.route && !this.talking) this.nextPatrolStep(dt);
         let goal = this.homeRotation;
         if (this.turnTarget) {
             goal = Math.atan2(this.turnTarget.x - this.root.position.x, this.turnTarget.z - this.root.position.z);
@@ -192,14 +188,6 @@ export class Person {
         let diff = goal - this.root.rotation.y;
         diff = Math.atan2(Math.sin(diff), Math.cos(diff));
         this.root.rotation.y += diff * Math.min(1, dt * 4);
-    }
-
-    nextPatrolStep(dt) {
-        this.routeWait -= dt;
-        if (this.routeWait > 0) return;
-        this.routeWait = this.routePause;
-        this.routeIndex = (this.routeIndex + 1) % this.route.length;
-        this.walkTo([this.route[this.routeIndex]], 0.9);
     }
 
     // The free models have no "sit" animation, so after each animation frame we bend the
@@ -210,6 +198,15 @@ export class Person {
         if (!thighL) return;
         for (const thigh of [thighL, thighR]) thigh.rotation.x += SIT_THIGH;
         for (const shin of [shinL, shinR]) shin.rotation.x += SIT_SHIN;
+    }
+
+    // No "salute" animation in the free models either: we turn the arm bones after each frame
+    salutePose() {
+        this.arm ??= ['UpperArmR', 'LowerArmR'].map((name) => this.root.getObjectByName(name));
+        const [upper, lower] = this.arm;
+        if (!upper) return;
+        upper.rotation.x += SALUTE_UPPER[0]; upper.rotation.y += SALUTE_UPPER[1]; upper.rotation.z += SALUTE_UPPER[2];
+        lower.rotation.x += SALUTE_LOWER[0]; lower.rotation.y += SALUTE_LOWER[1]; lower.rotation.z += SALUTE_LOWER[2];
     }
 
     // one small step towards the next point of the path

@@ -60,7 +60,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "doorman_01": {
-  "transcript": "أوتومبيل الكونتيسة الكبير كان واقف على الناصية يا بيهٍ، بعد نص الليل.",
+  "transcript": "أيوه يا بيه... أوتومبيل الكونتيسة، اللي خريستو الشوفير القديم بيسوقه، كان واقف على الناصية بعد نص الليل.",
   "words_match": true,
   "egyptian_dialect": 10,
   "natural": 10,
@@ -116,7 +116,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "christo_04": {
-  "transcript": "من ساعة ما الخواجة رفدني ماروحتش الجيزة. اسأل أي حد.",
+  "transcript": "من ساعة ما الخواجة رفدني، ماهوّبتش ناحية بيته. اسأل أي حد... اسأل عم حمادة البواب، شافني هناك؟",
   "words_match": true,
   "egyptian_dialect": 9,
   "natural": 9,
@@ -124,15 +124,15 @@
   "model": "gemini-3.8-flash-tts"
  },
  "christo_05": {
-  "transcript": "العربية كانت هناك؟ ماشي. بس أنا مش هتكلم تاني.",
+  "transcript": "العربية؟! أصل... أصل الكونتيسة بعتتني مشوار، وعدّيت من هناك بس... ماليش دعوة! مش هتكلم تاني.",
   "words_match": true,
   "egyptian_dialect": 9,
-  "natural": 8,
+  "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
  "jacoel_03": {
-  "transcript": "مورا ماركو كداب!\nطيب... كنت معاهم.\nبس السكينة ماكانتش في إيدي.",
+  "transcript": "موراماركو كداب! كداب!... طيب، طيب... كنت معاهم. بس السكينة ماكانتش في إيدي!",
   "words_match": true,
   "egyptian_dialect": 9,
   "natural": 9,
@@ -192,10 +192,10 @@
   "model": "gemini-3.8-flash-tts"
  },
  "officer_01": {
-  "transcript": "محدش لمس حاجة في الأوضة يا أفندي كله زي ما لقيناه",
+  "transcript": "تمام يا أفندم! محدش لمس حاجة في الأوضة، كله زي ما لقيناه. عن إذن سعادتك.",
   "words_match": true,
-  "egyptian_dialect": 10,
-  "natural": 10,
+  "egyptian_dialect": 9,
+  "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
@@ -208,9 +208,9 @@
   "model": "gemini-3.8-flash-tts"
  },
  "record_christo": {
-  "transcript": "خريستو للحجز: قال إنه ماقربش من الجيزة، والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا.",
+  "transcript": "خريستو للحجز: قال إنه ماهوّبش ناحية الفيلا، وعم حمادة البوّاب شاف عربية الكونتيسة الي بيسوقها على الناصية.",
   "words_match": true,
-  "egyptian_dialect": 10,
+  "egyptian_dialect": 9,
   "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
@@ -268,7 +268,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_01": {
-  "transcript": "أهلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوه، وكل واحد هيقول روايته، ولو كدب، ابعته الحجز بالدليل.",
+  "transcript": "تمام يا أفندم القيسي باشا بعتني تحت أمر سعادتك هجيب لك المتهمين واحد ورا الثاني واللي تشك فيه أرميهولك في الحجز يا باشا",
   "words_match": true,
   "egyptian_dialect": 10,
   "natural": 10,
@@ -292,10 +292,10 @@
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_04": {
-  "transcript": "ده يوسف بشارة، تاجر دهب وقريب موراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟",
+  "transcript": "ده يوسف بشارة، تاجر دهب، وقريب لموراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟",
   "words_match": true,
-  "egyptian_dialect": 9,
-  "natural": 9,
+  "egyptian_dialect": 10,
+  "natural": 10,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  },
@@ -308,7 +308,7 @@
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_06": {
-  "transcript": "برافو يا كمال أفندي. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟",
+  "transcript": "خلصنا يا أفندم. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟",
   "words_match": true,
   "egyptian_dialect": 10,
   "natural": 10,
@@ -324,10 +324,42 @@
   "model": "gemini-3.8-flash-tts"
  },
  "sergeant_wrong_belief": {
-  "transcript": "لا يا أفندي، ده بيكدب! بص في الأدلة اللي معاك.",
+  "transcript": "لامؤاخذة يا أفندم... ده شكله بيكدب. الأدلة اللي معاك بتقول غير كده.",
   "words_match": true,
   "egyptian_dialect": 10,
   "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "det_ask_elvire": {
+  "transcript": "معلش يا هانم، أنا عارف إنك تعبانة... شفتي أو سمعتي حاجة الليلة دي؟",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "det_ask_doorman": {
+  "transcript": "إنت يا عم حمادة قاعد على الباب طول الليل، عدى عليك حاجة غريبة؟",
+  "words_match": true,
+  "egyptian_dialect": 10,
+  "natural": 10,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "det_ask_officer": {
+  "transcript": "إنت أول واحد وصل الأوضة يا عسكري... لاحظت حاجة؟",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
+  "problems": "",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "obs_gramophone": {
+  "transcript": "سكت الجرامافون. كده أحسن، عشان أعرف أفكر.",
+  "words_match": true,
+  "egyptian_dialect": 9,
+  "natural": 9,
   "problems": "",
   "model": "gemini-3.8-flash-tts"
  }

@@ -5,7 +5,7 @@
     "narrator": "ar-eg-podcaster-3",
     "detective": "ar-eg-storyteller-8",
     "kaissi": "ar-eg-advisor-7",
-    "caller": "ar-eg-assistant-5",
+    "caller": "ar-eg-podcaster-5",
     "elvire": "ar-eg-advisor-11",
     "doorman": "ar-eg-assistant-3",
     "jacoel": "ar-eg-storyteller-3",
@@ -39,7 +39,7 @@
     {
       "id": "intro_04",
       "who": "caller",
-      "style": "deep low male voice, serious and urgent but controlled, normal pace",
+      "style": "urgent young woman on an old telephone line, worried, normal pace",
       "text": "كمال أفندي! الخواجة شيكوريل اتقتل في فيلته... والقيسي باشا مستنيك هناك حالًا!"
     },
     {
@@ -76,7 +76,7 @@
       "id": "doorman_01",
       "who": "doorman",
       "style": "simple old doorman telling a secret, low voice, normal pace",
-      "text": "أوتومبيل الكونتيسة الكبير كان واقف على الناصية يا بيه، بعد نص الليل."
+      "text": "أيوه يا بيه... أوتومبيل الكونتيسة، اللي خريستو الشوفير القديم بيسوقه، كان واقف على الناصية بعد نص الليل."
     },
     {
       "id": "final_02",
@@ -93,8 +93,8 @@
     {
       "id": "sergeant_01",
       "who": "sergeant",
-      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
-      "text": "أهلًا يا كمال أفندي. القيسي باشا بعتني أساعدك. المتهمين جوه، وكل واحد هيقول روايته... ولو كدب، ابعته الحجز بالدليل."
+      "style": "deep low male voice, middle-aged Egyptian police sergeant reporting to his superior, respectful and firm, normal pace",
+      "text": "تمام يا أفندم! القيسي باشا بعتني تحت أمر سعادتك. هجيبلك المتهمين واحد ورا التاني... واللي تشك فيه، أرميهولك في الحجز يا باشا."
     },
     {
       "id": "bishara_01",
@@ -111,26 +111,26 @@
     {
       "id": "jacoel_02",
       "who": "jacoel",
-      "style": "young, arrogant and quick, hiding fear",
+      "style": "young man, arrogant and quick, hiding fear, normal pace",
       "text": "أنا ابن تاجر محترم يا بيه. ماعرفش الطليان دول، ولا عمري شفتهم."
     },
     {
       "id": "christo_04",
       "who": "christo",
-      "style": "calm, cold and unbothered, few words, like a man who will never confess; normal pace",
-      "text": "من ساعة ما الخواجة رفدني، ماروحتش الجيزة. اسأل أي حد."
+      "style": "calm, a little too quick, hiding nervousness, normal pace",
+      "text": "من ساعة ما الخواجة رفدني، ماهوّبتش ناحية بيته. اسأل أي حد... اسأل عم حمادة البواب، شافني هناك؟"
     },
     {
       "id": "christo_05",
       "who": "christo",
-      "style": "cold, slow shrug, then closes the subject firmly; no fear",
-      "text": "العربية كانت هناك؟ ماشي. بس أنا مش هتكلم تاني."
+      "style": "suddenly flustered and stammering, making excuses, then shuts down nervously",
+      "text": "العربية؟! أصل... أصل الكونتيسة بعتتني مشوار، وعدّيت من هناك بس... ماليش دعوة! مش هتكلم تاني."
     },
     {
       "id": "jacoel_03",
       "who": "jacoel",
-      "style": "angry burst first, then gives up and admits quietly, still denying the knife",
-      "text": "موراماركو كداب! ... طيب، كنت معاهم. بس السكينة ماكانتش في إيدي."
+      "style": "deep low male voice, angry and bitter outburst at first but not high-pitched, then gives up and admits, still denying the knife",
+      "text": "موراماركو كداب! كداب!... طيب، طيب... كنت معاهم. بس السكينة ماكانتش في إيدي!"
     },
     {
       "id": "sergeant_02",
@@ -148,7 +148,7 @@
       "id": "sergeant_04",
       "who": "sergeant",
       "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
-      "text": "ده يوسف بشارة، تاجر دهب وقريب موراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟"
+      "text": "ده يوسف بشارة، تاجر دهب، وقريب لموراماركو. زمان اشترى منه حاجات مسروقة. يا ترى كان معاهم الليلة دي؟"
     },
     {
       "id": "sergeant_05",
@@ -159,8 +159,8 @@
     {
       "id": "sergeant_06",
       "who": "sergeant",
-      "style": "deep low male voice, middle-aged Egyptian police sergeant, firm, normal pace",
-      "text": "برافو يا كمال أفندي. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟"
+      "style": "deep low male voice, middle-aged Egyptian police sergeant, respectful to his superior, normal pace",
+      "text": "خلصنا يا أفندم. بس الحكمدار عايز اسم واحد: مين فيهم اللي مسك السكينة؟"
     },
     {
       "id": "obs_knot",
@@ -207,8 +207,8 @@
     {
       "id": "officer_01",
       "who": "officer",
-      "style": "deep male voice, young Egyptian police soldier, respectful, normal pace",
-      "text": "محدش لمس حاجة في الأوضة يا أفندي. كله زي ما لقيناه."
+      "style": "deep low male voice, calm young Egyptian police soldier reporting to his officer, respectful, normal pace",
+      "text": "تمام يا أفندم! محدش لمس حاجة في الأوضة، كله زي ما لقيناه. عن إذن سعادتك."
     },
     {
       "id": "record_moramarco",
@@ -220,7 +220,7 @@
       "id": "record_christo",
       "who": "record",
       "style": "deep low male voice, police sergeant reading the official record aloud, firm, normal pace",
-      "text": "خريستو للحجز: قال إنه ماقربش من الجيزة، والبواب شاف عربية الكونتيسة اللي بيسوقها جنب الفيلا."
+      "text": "خريستو للحجز: قال إنه ماهوّبش ناحية الفيلا، وعم حمادة البواب شاف عربية الكونتيسة اللي بيسوقها على الناصية."
     },
     {
       "id": "record_jacoel",
@@ -243,8 +243,8 @@
     {
       "id": "sergeant_wrong_belief",
       "who": "sergeant",
-      "style": "deep low male voice, calm but firm correction, normal pace",
-      "text": "لأ يا أفندي، ده بيكدب! بص في الأدلة اللي معاك."
+      "style": "deep low male voice, polite and respectful, gently disagreeing with his superior, normal pace",
+      "text": "لامؤاخذة يا أفندم... ده شكله بيكدب. الأدلة اللي معاك بتقول غير كده."
     },
     {
       "id": "kaissi_11",
@@ -275,6 +275,30 @@
       "who": "narrator",
       "style": "serious documentary narrator, calm, normal pace",
       "text": "إنت اتهمت داجارو. بس هو إيطالي، فاتحاكم في إيطاليا، ودوره في الملف صغير."
+    },
+    {
+      "id": "det_ask_elvire",
+      "who": "detective",
+      "style": "gentle and kind, speaking softly to a shocked lady, normal pace",
+      "text": "معلش يا هانم، أنا عارف إنك تعبانة... شُفتي أو سمعتي حاجة الليلة دي؟"
+    },
+    {
+      "id": "det_ask_doorman",
+      "who": "detective",
+      "style": "friendly and casual with an old doorman, curious, normal pace",
+      "text": "إنت يا عم حمادة قاعد على الباب طول الليل... عدّى عليك حاجة غريبة؟"
+    },
+    {
+      "id": "det_ask_officer",
+      "who": "detective",
+      "style": "short and businesslike with a young policeman, normal pace",
+      "text": "إنت أول واحد وصل الأوضة يا عسكري... لاحظت حاجة؟"
+    },
+    {
+      "id": "obs_gramophone",
+      "who": "detective",
+      "style": "dry and calm, a little relieved, normal pace",
+      "text": "سكت الجرامافون. كده أحسن، عشان أعرف أفكر."
     }
   ]
 }
