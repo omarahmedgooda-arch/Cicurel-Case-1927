@@ -13,3 +13,10 @@ AddDefaultCharset utf-8
 <FilesMatch "^(package(-lock)?\.json|start\.bat|README\.md|LICENSE)$">
     Require all denied
 </FilesMatch>
+
+# Always check for a newer copy of the game files, so returning players get updates
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|js|mjs|css|json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

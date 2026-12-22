@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="assets/fonts/fonts.css">
     <link rel="stylesheet" href="css/layers.css">
     <link rel="stylesheet" href="css/tailwind.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=3.6">
 </head>
 
 <body class="game-body">
@@ -188,7 +188,7 @@
             </div>
             <div class="modal-body tw:px-6 tw:pb-6">
                 <ol class="guide-steps">
-                    <li><strong>الفيلا:</strong> أول حاجة اقفل الجرامافون، وبعدين كلّم العسكري اللي في أوضة النوم. بعد كده دوّر على الأدلة: كل دليل جنبه رقم أصفر على الأرض. قرّب منه واضغط <kbd>E</kbd>. واتكلم مع إلفير هانم وعم حمادة البواب. محتاج ٦ أدلة.</li>
+                    <li><strong>الفيلا:</strong> أول حاجة كلّم العسكري اللي في أوضة النوم. بعد كده دوّر على الأدلة: كل دليل جنبه رقم أصفر على الأرض. قرّب منه واضغط <kbd>E</kbd>. واتكلم مع إلفير هانم وعم حمادة البواب. محتاج ٦ أدلة.</li>
                     <li><strong>الخريطة:</strong> فوق على الشمال. السهم هو إنت، والنقطة الكبيرة هي الخطوة الجاية.</li>
                     <li><strong>العربية:</strong> لما تخلص الأدلة، اركب عربية البوليس اللي على باب الفيلا. هتوديك قسم الجيزة.</li>
                     <li><strong>القسم:</strong> كل متهم هيقول جملة. لو كداب: اضغط <strong>«خدوه على الحجز»</strong> واختار الدليل اللي بيكدّبه. ولو مفيش ولا دليل في النوتة بيكدّب كلامه، يبقى صادق: اضغط <strong>«سيبوه يمشي»</strong>. كل غلطة بـ٣٠ ثانية.</li>
@@ -313,14 +313,32 @@
 
 <!-- Bootstrap JS (modals), then our game as ES modules (Lecture 09: type="module") -->
 <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+<!-- The importmap also adds ?v=... to our own files: after an update every browser
+     downloads the new version instead of an old copy it kept (change the number on each update) -->
 <script type="importmap">
 {
     "imports": {
         "three": "./assets/vendor/three/three.module.js",
-        "three/addons/": "./assets/vendor/three/addons/"
+        "three/addons/": "./assets/vendor/three/addons/",
+        "./js/3d/furniture.js": "./js/3d/furniture.js?v=3.6",
+        "./js/3d/materials.js": "./js/3d/materials.js?v=3.6",
+        "./js/api.js": "./js/api.js?v=3.6",
+        "./js/audio.js": "./js/audio.js?v=3.6",
+        "./js/dialogue.js": "./js/dialogue.js?v=3.6",
+        "./js/game/engine.js": "./js/game/engine.js?v=3.6",
+        "./js/game/people.js": "./js/game/people.js?v=3.6",
+        "./js/game/player.js": "./js/game/player.js?v=3.6",
+        "./js/game/station.js": "./js/game/station.js?v=3.6",
+        "./js/game/villa.js": "./js/game/villa.js?v=3.6",
+        "./js/game/world.js": "./js/game/world.js?v=3.6",
+        "./js/intro.js": "./js/intro.js?v=3.6",
+        "./js/main.js": "./js/main.js?v=3.6",
+        "./js/minimap.js": "./js/minimap.js?v=3.6",
+        "./js/story.js": "./js/story.js?v=3.6",
+        "./js/ui.js": "./js/ui.js?v=3.6"
     }
 }
 </script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=3.6"></script>
 </body>
 </html>

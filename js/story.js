@@ -49,7 +49,7 @@ export const OBSERVATIONS = {
 // The police officer guarding the bedroom: he salutes, answers, then leaves the villa
 export const OFFICER_LINE = { who: 'officer', voice: 'officer_01', text: 'تمام يا أفندم! محدش لمس حاجة في الأوضة، كله زي ما لقيناه. عن إذن سعادتك.' };
 
-// The detective's own remark when he switches the gramophone off (task 1)
+// The detective's own remark when he switches the gramophone off
 export const GRAMOPHONE_OFF = { voice: 'obs_gramophone', text: 'سكت الجرامافون. كده أحسن، عشان أعرف أفكر.' };
 
 // The interrogation room

@@ -313,12 +313,14 @@ export function loudness(analyser) {
 
 // Character voices: assets/audio/voices/<id>.mp3 (made by tools/generate_voices.py).
 // Only one voice speaks at a time. Missing file = silence, the subtitles still show.
+// Changed on every update that re-records lines, so the browser never plays an old copy
+const VOICES_VERSION = '3.6';
 let currentVoice = null;
 export async function voice(id) {
     currentVoice?.stop();
     currentVoice = null;
     if (!id) return null;          // voice(null) = just stop talking
-    currentVoice = await playFile(`assets/audio/voices/${id}.mp3`, 1.2);
+    currentVoice = await playFile(`assets/audio/voices/${id}.mp3?v=${VOICES_VERSION}`, 1.2);
     return currentVoice;
 }
 
