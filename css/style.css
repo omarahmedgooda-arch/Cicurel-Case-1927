@@ -384,6 +384,11 @@
 @media (pointer: coarse), (max-width: 575.98px) {
     .world .minimap { top: 7rem; width: 105px; height: 133px; }
 }
+/* phone held sideways: the joystick fills the bottom left, so the map moves to the right
+   (above the E button) */
+@media (pointer: coarse) and (max-height: 500px) {
+    .world .minimap { left: auto; right: 0.75rem; top: 6.5rem; width: 90px; height: 114px; }
+}
 
 /* ---------- aim + "press E" ---------- */
 .crosshair {
