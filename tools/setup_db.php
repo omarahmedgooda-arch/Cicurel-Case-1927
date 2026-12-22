@@ -53,6 +53,13 @@ if ($exists && !in_array('--reset', $argv, true)) {
     exit(0);
 }
 
+// Re-importing drops the database: keep the players' saved results and put them back after.
+try {
+    $savedResults = $pdo->query("SELECT player_name, score, correct_answers, total_questions, time_left_seconds, rank_title, accused, created_at FROM `$DB_NAME`.results")->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $savedResults = [];   // no database or no results table yet: nothing to keep
+}
+
 echo "  [..] Importing database (schema + seed)...\n";
 foreach (['schema.sql', 'seed.sql'] as $file) {
     $sql = file_get_contents(__DIR__ . '/../database/' . $file);
@@ -69,5 +76,13 @@ foreach (['schema.sql', 'seed.sql'] as $file) {
 $pdo = new PDO("mysql:host=$DB_HOST;port=$DB_PORT;dbname=$DB_NAME;charset=utf8mb4", $DB_USER, $DB_PASS);
 $count = (int) $pdo->query('SELECT COUNT(*) FROM questions')->fetchColumn();
 echo "  [OK] $count questions loaded.\n";
+
+if ($savedResults) {
+    $insert = $pdo->prepare('INSERT INTO results (player_name, score, correct_answers, total_questions, time_left_seconds, rank_title, accused, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+    foreach ($savedResults as $row) {
+        $insert->execute(array_values($row));
+    }
+    echo "  [OK] " . count($savedResults) . " saved results kept.\n";
+}
 file_put_contents($hashFile, $seedHash);
 exit($count > 0 ? 0 : 1);
