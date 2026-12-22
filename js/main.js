@@ -3,7 +3,8 @@
 // Pattern from Lecture 08: keep the state in one object -> change it -> render the HUD.
 //
 // Flow: start -> intro film -> Kaissi Pasha briefs you at the villa gate, then leaves
-// -> ACT 1: task 1 talk to the guard (he salutes, then leaves), then collect the 6 clues (objects + 2 witnesses)
+// -> ACT 1: task 1 switch off the gramophone, task 2 talk to the guard (he salutes, then leaves),
+//    then collect the 6 clues (objects + 2 witnesses)
 // -> the police car takes you to the Giza police station
 // -> ACT 2: the interrogation room. Each suspect makes ONE claim (from MySQL):
 //    if it is a lie, object with the clue that breaks it (an officer locks him in the cell);
@@ -52,7 +53,7 @@ function newState(caseData, timeLeft) {
         solved: new Set(),           // ids of the suspects the player read right
         statements: [],              // what each questioned suspect said (shown in the notebook)
         contradictions: [],
-        gramophoneOn: false,         // the gramophone is silent until the player switches it on
+        gramophoneOff: false,        // task 1: switch off the gramophone
         guardHeard: false,           // task 2: talk to the guard in the bedroom
         score: 0,
         timeLeft,
@@ -193,11 +194,12 @@ function renderAll() {
 }
 
 // "What should I do now?" - always visible, so the player is never lost.
-// In the villa the steps come in order: the guard, then the clues.
+// In the villa the steps come in order: gramophone, guard, then the clues.
 function objective() {
     if (canAccuse()) return 'قول مين اللي مسك السكينة: زرار ⚖️ الاتهام';
     if (state.level === 'station') return 'اسمع كل متهم: الكداب على الحجز بالدليل، والصادق سيبه يمشي';
-    if (!state.guardHeard) return 'أول حاجة: ادخل الفيلا وكلّم العسكري اللي واقف في أوضة النوم';
+    if (!state.gramophoneOff) return 'أول حاجة: ادخل الفيلا واقفل الجرامافون اللي في الصالة';
+    if (!state.guardHeard) return 'كلّم العسكري اللي واقف في أوضة النوم';
     const missing = missingVillaClues();
     if (missing.length === 0) return 'اركب عربية البوليس اللي برة باب الفيلا: رايحين قسم الجيزة';
     return `دوّر على الدليل اللي بعده في: ${missing[0].place}`;
@@ -211,7 +213,7 @@ function showFocus(info) {
         evidence: `افحص ${info.label}`,
         inspect: `بص على ${info.label}`,
         car: 'اركب عربية البوليس لقسم الجيزة',
-        gramophone: state.gramophoneOn ? 'اقفل الجرامافون' : 'شغّل الجرامافون',
+        gramophone: 'اقفل الجرامافون',
     };
     ui.renderPrompt(`E - ${verbs[info.kind]}`);
 }
@@ -263,7 +265,7 @@ async function interact() {
     } else if (info.kind === 'car') {
         await driveToStation();
     } else if (info.kind === 'gramophone') {
-        toggleGramophone();
+        switchOffGramophone(info);
     }
 }
 
@@ -394,39 +396,39 @@ function enterLevel(name) {
     renderAll();
 }
 
-// Quiet and tense: a low drone everywhere. In the villa: the wall clock.
-// The gramophone is silent: it only plays if the player switches it on.
+// Quiet and tense: a low drone everywhere. In the villa: the wall clock, and the old song
+// on the gramophone (until the player switches it off).
 function startAmbience(levelName) {
     audio.stopAllLayers();
     audio.startLayer('drone');
-    audio.stopGramophone();
-    state.gramophoneOn = false;
-    if (levelName === 'villa') audio.startLayer('clock');
-}
-
-// E on the gramophone: on -> the old song plays, E again -> off (as often as the player likes)
-function toggleGramophone() {
-    state.gramophoneOn = !state.gramophoneOn;
-    audio.sfx.stamp();
-    if (state.gramophoneOn) {
-        audio.startGramophone();
+    if (levelName === 'villa') {
+        audio.startLayer('clock');
+        if (!state.gramophoneOff) audio.startGramophone();
     } else {
         audio.stopGramophone();
-        remark(GRAMOPHONE_OFF.text, GRAMOPHONE_OFF.voice);
     }
-    showFocus(engine.focus?.userData.interact);   // "شغّل" <-> "اقفل"
 }
 
-// The song: only when switched on, only inside the house, louder near the gramophone,
-// and silent while someone is talking (so it never covers a voice)
+// Task 1. Switched off once = off for the rest of the game (it never starts again)
+function switchOffGramophone(info) {
+    state.gramophoneOff = true;
+    audio.stopGramophone();
+    audio.sfx.stamp();
+    info.kind = 'inspect';
+    info.label = 'الجرامافون (مقفول)';
+    remark(GRAMOPHONE_OFF.text, GRAMOPHONE_OFF.voice);
+    renderAll();
+}
+
+// The song: silent outside the house, quiet inside it, louder as you walk up to the gramophone
 const GRAMOPHONE_RANGE = 4;   // metres
 setInterval(() => {
-    if (!state || !state.gramophoneOn || state.level !== 'villa' || !engine.level.gramophone) return;
+    if (!state || state.gramophoneOff || state.level !== 'villa' || !engine.level.gramophone) return;
     const { x, z } = engine.camera.position;
     const inside = engine.level.isIndoors(x, z);
     const distance = engine.camera.position.distanceTo(engine.level.gramophone.position);
     const nearness = Math.max(0, 1 - distance / GRAMOPHONE_RANGE);   // 1 = touching it, 0 = 4 m away
-    const talking = state.mode !== 'walk';
+    const talking = state.mode !== 'walk';   // silent while someone talks, so it never covers a voice
     audio.setGramophoneVolume(inside && !talking ? 0.025 + 0.13 * nearness : 0);
 }, 250);
 
@@ -739,6 +741,7 @@ function mapTargets() {
     const level = engine.level;
     const where = (object) => object && { x: object.position.x, z: object.position.z };
     const targets = [];
+    if (!state.gramophoneOff) targets.push(where(level.gramophone));
     if (!state.guardHeard && engine.people.officer) targets.push(where(engine.people.officer.root));
     for (const clue of missingVillaClues()) {
         const person = engine.people[clue.code];

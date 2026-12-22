@@ -91,7 +91,7 @@ function hall(level, models) {
     level.add(F.rugMesh(3.4, 4.5)).position.set(0, 0.005, 0.5);
     put(level, F.sofa(), 0, -3.3, 0, [2, 0.8]);
     put(level, F.sideTable(), 2.3, -3.3, 0, [0.6, 0.6]);
-    // the gramophone is silent; E switches the old song (Sayed Darwish) on, E again switches it off
+    // the gramophone plays an old song (Sayed Darwish). Press E once to stop it, for good.
     const player = put(level, gramophone(), 2.3, -3.3, Math.PI, null, 0.67);
     level.interactive(player, { kind: 'gramophone', id: 'gramophone', label: 'الجرامافون' });
     level.gramophone = player;
