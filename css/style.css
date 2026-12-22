@@ -389,6 +389,8 @@
 @media (pointer: coarse) and (max-height: 500px) {
     .world .minimap { left: auto; right: 0.75rem; top: 6.5rem; width: 90px; height: 114px; }
 }
+/* while someone talks the map is not needed: hide it so it never covers the speaker's name */
+.world:has(#dialogue:not(.d-none)) .minimap { visibility: hidden; }
 
 /* ---------- aim + "press E" ---------- */
 .crosshair {
