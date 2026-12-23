@@ -30,11 +30,40 @@ if errorlevel 1 (
 )
 echo   [OK] PHP found.
 
+rem ---- PHP settings: the game's own small php.ini --------------
+rem Windows security (Smart App Control) can block some PHP add-ons (DLL files),
+rem and a blocked add-on in the normal php.ini stops PHP with an error window.
+rem The game needs only one add-on, pdo_mysql, so we load just that one.
+rem PHPRC tells every PHP we start (php.exe and php-cgi.exe) to use this file.
+rem Ask PHP itself where it really lives (-n = without any php.ini, so no error window)
+set "PHPDIR="
+for /f "delims=" %%D in ('""%PHP%" -n -r "echo dirname(realpath(PHP_BINARY)) . DIRECTORY_SEPARATOR;""') do set "PHPDIR=%%D"
+if not exist "%PHPDIR%ext\php_pdo_mysql.dll" (
+    echo   [X] PHP's ext folder was not found next to php.exe:
+    echo       %PHPDIR%ext
+    goto :fail
+)
+set "PHPINI=%CD%\server\php"
+if not exist "%PHPINI%" mkdir "%PHPINI%"
+> "%PHPINI%\php.ini" echo ; made by start.bat - only what the game needs
+>> "%PHPINI%\php.ini" echo extension_dir="%PHPDIR%ext"
+>> "%PHPINI%\php.ini" echo extension=pdo_mysql
+>> "%PHPINI%\php.ini" echo display_errors=Off
+>> "%PHPINI%\php.ini" echo log_errors=On
+>> "%PHPINI%\php.ini" echo memory_limit=256M
+set "PHPRC=%PHPINI%"
+"%PHP%" -r "exit(extension_loaded('pdo_mysql') ? 0 : 1);"
+if errorlevel 1 (
+    echo   [X] PHP could not load its MySQL driver: %PHPDIR%ext\php_pdo_mysql.dll
+    echo       Windows security may be blocking that file. The game cannot run without it.
+    goto :fail
+)
+echo   [OK] PHP MySQL driver loaded.
+
 rem php-cgi.exe sits next to php.exe; Node runs the web server if both exist
 set "PHPCGI="
 set "USE_NODE="
-for /f "delims=" %%W in ('where "%PHP%" 2^>nul') do if not defined PHPCGI set "PHPCGI=%%~dpWphp-cgi.exe"
-if "%PHP%"=="C:\xampp\php\php.exe" set "PHPCGI=C:\xampp\php\php-cgi.exe"
+set "PHPCGI=%PHPDIR%php-cgi.exe"
 where node >nul 2>nul
 if not errorlevel 1 if exist "%PHPCGI%" set USE_NODE=1
 
