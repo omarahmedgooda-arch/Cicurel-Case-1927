@@ -269,11 +269,24 @@ export function stopAllLayers() {
 // ---------------------------------------------------------------
 // Files: the character voices and the gramophone song
 // ---------------------------------------------------------------
+// The file's bytes. Asked only once per file: preloadVoices() may have started it already.
+const fileBytes = new Map();   // url -> Promise of ArrayBuffer (or null if missing)
+function fetchBytes(url) {
+    if (!fileBytes.has(url)) {
+        fileBytes.set(url, fetch(url)
+            .then((res) => (res.ok ? res.arrayBuffer() : null))
+            .catch(() => null));
+    }
+    return fileBytes.get(url);
+}
+
 async function loadBuffer(url) {
     if (!bufferCache.has(url)) {
-        bufferCache.set(url, fetch(url)
-            .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error('missing'))))
-            .then((data) => ctx.decodeAudioData(data))
+        bufferCache.set(url, fetchBytes(url)
+            .then((data) => {
+                fileBytes.delete(url);   // the decoded sound is kept instead
+                return data ? ctx.decodeAudioData(data) : null;
+            })
             .catch(() => null));
     }
     return bufferCache.get(url);
@@ -314,13 +327,36 @@ export function loudness(analyser) {
 // Character voices: assets/audio/voices/<id>.mp3 (made by tools/generate_voices.py).
 // Only one voice speaks at a time. Missing file = silence, the subtitles still show.
 // Changed on every update that re-records lines, so the browser never plays an old copy
-const VOICES_VERSION = '3.7';
+const VOICES_VERSION = '3.8';
 let currentVoice = null;
+const voiceUrl = (id) => `assets/audio/voices/${id}.mp3?v=${VOICES_VERSION}`;
+
+// The free hosting answers slowly, so a voice fetched only when its line starts comes late.
+// Right after "start" we download every voice file in the background (about 2.4 MB),
+// in the order the story uses them, two at a time so the game's own requests still pass.
+let preloadStarted = false;
+export async function preloadVoices() {
+    if (preloadStarted) return;   // "play again" does not download them a second time
+    preloadStarted = true;
+    try {
+        const res = await fetch(`assets/audio/voices/voices.json?v=${VOICES_VERSION}`);
+        const { lines } = await res.json();
+        const order = ['intro', 'kaissi', 'officer', 'det_ask', 'obs', 'elvire', 'doorman', 'sergeant',
+            'christo', 'moramarco', 'bishara', 'jacoel', 'record', 'accuse', 'final'];
+        const rank = (id) => { const i = order.findIndex((p) => id.startsWith(p)); return i < 0 ? order.length : i; };
+        const queue = lines.map((line) => line.id).sort((a, b) => rank(a) - rank(b));
+        const worker = async () => { while (queue.length) await fetchBytes(voiceUrl(queue.shift())); };
+        await Promise.all([worker(), worker()]);
+    } catch {
+        // preloading is only a speed-up: without it each voice loads when it is needed
+    }
+}
+
 export async function voice(id) {
     currentVoice?.stop();
     currentVoice = null;
     if (!id) return null;          // voice(null) = just stop talking
-    currentVoice = await playFile(`assets/audio/voices/${id}.mp3?v=${VOICES_VERSION}`, 1.2);
+    currentVoice = await playFile(voiceUrl(id), 1.2);
     return currentVoice;
 }
 

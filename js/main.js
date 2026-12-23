@@ -84,6 +84,7 @@ function setMode(mode) {
 // ---------------------------------------------------------------
 async function startGame() {
     audio.init();   // browsers allow sound only after a click
+    audio.preloadVoices();   // in the background: the voices are ready before their lines
     $('#start-error').classList.add('d-none');
     if (!webglAvailable()) {
         showStartError('الجهاز ده مش بيدعم الـ 3D (WebGL). جرّب متصفح Chrome أو Edge.');

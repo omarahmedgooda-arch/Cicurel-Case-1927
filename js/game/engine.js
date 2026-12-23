@@ -32,6 +32,14 @@ export class Engine {
         this.renderer.toneMappingExposure = 1.05;
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        // The shadows are drawn again only 20 times a second, not every frame (see frame()):
+        // the house never moves, only the people, so nobody notices, and the GPU does half the work
+        this.renderer.shadowMap.autoUpdate = false;
+        this.frameCount = 0;
+        // Slow device? frame() lowers the resolution a little (this is the lowest it goes)
+        this.minPixelRatio = this.phone ? 0.75 : 1;
+        this.slowTime = 0;
+        this.slowFrames = 0;
         container.prepend(this.renderer.domElement);
         this.canvas = this.renderer.domElement;
 
@@ -212,7 +220,11 @@ export class Engine {
     }
 
     frame() {
-        const dt = Math.min(this.clock.getDelta(), 0.05);
+        const realDt = this.clock.getDelta();
+        const dt = Math.min(realDt, 0.05);
+        this.frameCount++;
+        this.renderer.shadowMap.needsUpdate = this.frameCount % 3 === 0;
+        this.adaptResolution(realDt);
         if (!this.level) {
             this.renderer.render(this.scene, this.camera);
             return;
@@ -223,7 +235,8 @@ export class Engine {
         for (const person of Object.values(this.people)) person.update(dt);
         this.level?.update?.(dt);   // small moving parts of a level (the cell door)
 
-        const focus = this.findFocus();
+        // what the player looks at: checked 10 times a second is enough (it saves work)
+        const focus = this.frameCount % 6 === 0 ? this.findFocus() : this.focus;
         if (focus !== this.focus) {
             this.focus = focus;
             this.onFocus(focus ? focus.userData.interact : null);
@@ -237,6 +250,23 @@ export class Engine {
         // the torch flickers very slightly: feels like an old battery
         this.torch.intensity = this.torchOn ? 16 + Math.sin(performance.now() * 0.013) * 0.6 : 0;
         this.renderer.render(this.scene, this.camera);
+    }
+
+    // If the game runs slower than about 40 frames a second for 2 seconds, draw it a bit
+    // smaller (fewer pixels = faster). It only goes down, never up, so it does not flicker.
+    adaptResolution(realDt) {
+        if (realDt > 0.5) return;   // the tab was hidden or a file was loading: not a real frame
+        this.slowTime += realDt;
+        this.slowFrames++;
+        if (this.slowTime < 2) return;
+        const average = this.slowTime / this.slowFrames;
+        this.slowTime = 0;
+        this.slowFrames = 0;
+        const ratio = this.renderer.getPixelRatio();
+        if (average > 1 / 40 && ratio > this.minPixelRatio) {
+            this.renderer.setPixelRatio(Math.max(this.minPixelRatio, ratio - 0.25));
+            this.resize();
+        }
     }
 
     set torchOn(on) { this._torch = on; }
